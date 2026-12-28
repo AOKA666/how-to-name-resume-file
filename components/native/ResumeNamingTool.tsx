@@ -1,0 +1,396 @@
+"use client";
+
+import * as React from "react";
+import {
+  SAMPLE_INPUT,
+  SAMPLE_RESULT,
+  defaultInput,
+  generateNames,
+  type NamingInput,
+  type NamingResult
+} from "../../lib/resume-file-name";
+import type { UiStrings } from "../../lib/ui-strings";
+
+type Mode = "personal" | "employer";
+
+type Props = {
+  uiStrings: UiStrings;
+  toolId: string;
+  mode?: Mode;
+};
+
+type CopyState = { key: string; ok: boolean } | null;
+
+const NAME_LIMIT = 50;
+
+/**
+ * The generator.
+ *
+ * The card is a form sheet: the fields on the left, the stamped label on the
+ * right. The 50-cell ruler under the result is the site's own instrument — it
+ * shows the character count against the limit an upload field usually enforces.
+ *
+ * Everything runs in the browser. Nothing a visitor types leaves the device.
+ */
+export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props) {
+  const t = uiStrings.tool;
+  const [input, setInput] = React.useState<NamingInput>(() =>
+    mode === "employer"
+      ? { ...defaultInput(), employername: "" }
+      : { ...defaultInput() }
+  );
+  const [result, setResult] = React.useState<NamingResult | null>(null);
+  const [copied, setCopied] = React.useState<CopyState>(null);
+  const [showOptions, setShowOptions] = React.useState(false);
+  const [sampleLoaded, setSampleLoaded] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const fieldRefs = React.useRef<Record<string, HTMLInputElement | null>>({});
+  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  const isEmployer = mode === "employer";
+  const ready = isEmployer
+    ? input.employername.trim().length > 0
+    : input.firstname.trim().length > 0 || input.lastname.trim().length > 0;
+
+  const set = React.useCallback(
+    <K extends keyof NamingInput>(key: K, value: NamingInput[K]) => {
+      setInput((prev) => ({ ...prev, [key]: value }));
+      setSampleLoaded(false);
+    },
+    []
+  );
+
+  const run = React.useCallback(() => {
+    if (!ready) {
+      const first = isEmployer ? "employer" : input.firstname.trim() ? "lastname" : "firstname";
+      fieldRefs.current[first]?.focus();
+      return;
+    }
+    setBusy(true);
+    // The engine is synchronous; the tick lets the button show its working state.
+    timer.current = setTimeout(() => {
+      setResult(generateNames(input));
+      setBusy(false);
+    }, 60);
+  }, [input, isEmployer, ready]);
+
+  const loadSample = React.useCallback(() => {
+    setInput({ ...SAMPLE_INPUT });
+    setResult(SAMPLE_RESULT);
+    setSampleLoaded(true);
+    setCopied(null);
+  }, []);
+
+  const copy = React.useCallback(async (key: string, text: string) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+      }
+      setCopied({ key, ok: true });
+    } catch {
+      setCopied({ key, ok: false });
+    }
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(null), 2400);
+  }, []);
+
+  const shown = result ?? (sampleLoaded ? SAMPLE_RESULT : null);
+
+  return (
+    <>
+      <div
+        className="rf-card"
+        data-tool={toolId}
+        data-mode={mode}
+        data-state={busy ? "working" : shown ? "result" : "empty"}
+        data-has-result={shown ? "true" : "false"}
+      >
+      <div className="rf-card-fields">
+        <div className="rf-field-row">
+          <div className="rf-field">
+            <label className="rf-label" htmlFor={`${toolId}-firstname`}>
+              {t.firstField}
+            </label>
+            <input
+              id={`${toolId}-firstname`}
+              ref={(el) => {
+                fieldRefs.current.firstname = el;
+              }}
+              className="rf-input"
+              type="text"
+              autoComplete="given-name"
+              placeholder={t.firstPlaceholder}
+              value={input.firstname}
+              onChange={(e) => set("firstname", e.target.value)}
+            />
+          </div>
+          <div className="rf-field">
+            <label className="rf-label" htmlFor={`${toolId}-lastname`}>
+              {t.lastField}
+            </label>
+            <input
+              id={`${toolId}-lastname`}
+              ref={(el) => {
+                fieldRefs.current.lastname = el;
+              }}
+              className="rf-input"
+              type="text"
+              autoComplete="family-name"
+              placeholder={t.lastPlaceholder}
+              value={input.lastname}
+              onChange={(e) => set("lastname", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="rf-field-row">
+          <div className="rf-field">
+            <label className="rf-label" htmlFor={`${toolId}-separator`}>
+              {t.separatorField}
+            </label>
+            <div className="rf-select-wrap">
+              <select
+                id={`${toolId}-separator`}
+                className="rf-select"
+                value={input.separator}
+                onChange={(e) => set("separator", e.target.value as NamingInput["separator"])}
+              >
+                <option value="hyphen">{t.separatorHyphen}</option>
+                <option value="underscore">{t.separatorUnderscore}</option>
+                <option value="space">{t.separatorSpace}</option>
+              </select>
+            </div>
+          </div>
+          <div className="rf-field">
+            <label className="rf-label" htmlFor={`${toolId}-scenario`}>
+              {t.scenarioField}
+            </label>
+            <div className="rf-select-wrap">
+              <select
+                id={`${toolId}-scenario`}
+                className="rf-select"
+                value={input.scenario}
+                onChange={(e) => set("scenario", e.target.value as NamingInput["scenario"])}
+              >
+                <option value="direct">{t.scenarioDirect}</option>
+                <option value="recruiter">{t.scenarioRecruiter}</option>
+                <option value="referral">{t.scenarioReferral}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p className="rf-hint rf-hint-space">{t.scenarioHint}</p>
+
+        <details
+          className="rf-options"
+          open={showOptions}
+          onToggle={(e) => setShowOptions((e.currentTarget as HTMLDetailsElement).open)}
+        >
+          <summary className="rf-options-summary">{t.advancedLabel}</summary>
+          <div className="rf-options-body">
+            <div className="rf-field">
+              <label className="rf-label" htmlFor={`${toolId}-jobtitle`}>
+                {t.roleField}
+              </label>
+              <input
+                id={`${toolId}-jobtitle`}
+                className="rf-input"
+                type="text"
+                placeholder={t.rolePlaceholder}
+                value={input.jobtitle}
+                onChange={(e) => set("jobtitle", e.target.value)}
+              />
+              <p className="rf-hint">{t.roleHint}</p>
+            </div>
+
+            <div className="rf-field">
+              <label className="rf-label" htmlFor={`${toolId}-date`}>
+                {t.dateField}
+              </label>
+              <input
+                id={`${toolId}-date`}
+                className="rf-input"
+                type="text"
+                inputMode="numeric"
+                placeholder={t.datePlaceholder}
+                value={input.date}
+                onChange={(e) => set("date", e.target.value)}
+              />
+              <p className="rf-hint">{t.dateHint}</p>
+            </div>
+
+            {!isEmployer ? (
+              <div className="rf-field">
+                <label className="rf-label" htmlFor={`${toolId}-employername`}>
+                  {t.employerField}
+                </label>
+                <input
+                  id={`${toolId}-employername`}
+                  ref={(el) => {
+                    fieldRefs.current.employer = el;
+                  }}
+                  className="rf-input"
+                  type="text"
+                  placeholder={t.employerPlaceholder}
+                  value={input.employername}
+                  onChange={(e) => set("employername", e.target.value)}
+                />
+                <p className="rf-hint">{t.employerHint}</p>
+              </div>
+            ) : null}
+          </div>
+        </details>
+
+        <div className="rf-action-row">
+          <button
+            type="button"
+            className="rf-primary"
+            onClick={run}
+            aria-disabled={ready ? undefined : true}
+            aria-busy={busy || undefined}
+            data-shipsite-tool-action="generate"
+          >
+            {busy ? t.actionReady : isEmployer ? (ready ? t.employerActionReady : t.employerActionNotReady) : ready ? t.actionReady : t.actionNotReady}
+          </button>
+          <p className="rf-privacy">{t.privacyNote}</p>
+        </div>
+      </div>
+
+      {shown ? (
+        <div
+          className="rf-card-results"
+          data-state="success"
+          data-tool-output={toolId}
+        >
+          <>
+            <div className="rf-label-strip">
+              <span className="rf-sample-tag" data-shipsite-sample>
+                {sampleLoaded ? t.sampleNotice : t.sampleLabel}
+              </span>
+            </div>
+
+            <div className="rf-result-row">
+              <span className="rf-result-key">{t.resumeLabel}</span>
+              <code className="rf-filename">{shown.resumeName}</code>
+              <button
+                type="button"
+                className="rf-copy"
+                onClick={() => copy("resume", shown.resumeName)}
+                aria-label={`${t.copyOne} ${t.resumeLabel}`}
+                data-shipsite-tool-control="copy-resume"
+              >
+                {copied && copied.key === "resume" ? (copied.ok ? "✓" : "!") : t.copyOne}
+              </button>
+            </div>
+
+            <div className="rf-result-row">
+              <span className="rf-result-key">{t.coverLabel}</span>
+              <code className="rf-filename">{shown.coverName}</code>
+              <button
+                type="button"
+                className="rf-copy"
+                onClick={() => copy("cover", shown.coverName)}
+                aria-label={`${t.copyOne} ${t.coverLabel}`}
+                data-shipsite-tool-control="copy-cover"
+              >
+                {copied && copied.key === "cover" ? (copied.ok ? "✓" : "!") : t.copyOne}
+              </button>
+            </div>
+
+            <div className="rf-ruler" aria-hidden="true">
+              {Array.from({ length: NAME_LIMIT }, (_, i) => (
+                <span key={i} className="rf-ruler-cell" data-over={shown.length > i ? "" : undefined} />
+              ))}
+            </div>
+            <p className="rf-length">
+              <strong>{shown.length}</strong> / {NAME_LIMIT} {t.lengthLabel.toLowerCase()}
+            </p>
+
+            {shown.warnings.length > 0 ? (
+              <ul className="rf-warnings">
+                {shown.warnings.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            ) : null}
+
+            {shown.cleanup.length > 0 ? (
+              <div className="rf-cleanup">
+                <span className="rf-result-key">{t.cleanupLabel}</span>
+                <ul className="rf-cleanup-list">
+                  {shown.cleanup.map((c, i) => (
+                    <li key={`${c.field}-${i}`}>{c.message}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            <details className="rf-email">
+              <summary className="rf-email-summary">{t.emailLabel}</summary>
+              <pre className="rf-email-body">{shown.emailBody}</pre>
+              <button
+                type="button"
+                className="rf-copy rf-copy-wide"
+                onClick={() => copy("email", shown.emailBody)}
+                aria-label={`${t.copyOne} ${t.emailLabel}`}
+                data-shipsite-tool-control="copy-email"
+              >
+                {copied && copied.key === "email" ? (copied.ok ? "✓" : "!") : t.copyOne}
+              </button>
+            </details>
+
+            <div className="rf-result-actions">
+              <button
+                type="button"
+                className="rf-quiet"
+                onClick={() => {
+                  setInput({ ...defaultInput() });
+                  setResult(null);
+                  setSampleLoaded(false);
+                  setCopied(null);
+                }}
+                data-shipsite-tool-control="start-over"
+              >
+                {t.startOver}
+              </button>
+            </div>
+          </>
+        </div>
+      ) : null}
+      </div>
+
+      <div className="rf-sample" data-shipsite-sample="resume-file-name-generator">
+        <div className="rf-sample-text">
+          <span className="rf-sample-tag">{t.sampleHeading}</span>
+          <p className="rf-sample-caption">{t.sampleCaption}</p>
+        </div>
+        <button
+          type="button"
+          className="rf-secondary"
+          onClick={loadSample}
+          data-shipsite-tool-control="load-sample"
+        >
+          {t.sampleLoad}
+        </button>
+      </div>
+    </>
+  );
+}
+
+export default ResumeNamingTool;

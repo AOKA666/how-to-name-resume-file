@@ -1,45 +1,1296 @@
-@import "tailwindcss";
-@import "./frame-theme.css";
+/* ==========================================================================
+   How to Name Resume File — the site's own stylesheet.
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+   The layout kit (app/frame.css) owns the page's lines, spacing scale and
+   type scale. This sheet owns the look: the palette, the type, the chrome
+   (header, footer), the reading sections and the generator instrument.
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+   Palette (approved design direction): a cool paper ground, white surfaces,
+   near-black text and one crimson accent for actions and the rule marks.
+   ========================================================================== */
+
+:root {
+  /* Ground and surfaces */
+  --rf-bg: #e7eaee;
+  --rf-surface: #ffffff;
+  --rf-surface-2: #dce1e7;
+  --rf-surface-3: #f1f3f6;
+
+  /* Ink */
+  --rf-text: #14181d;
+  --rf-text-soft: #454e58;
+  --rf-text-muted: #5c6672;
+
+  /* The one accent */
+  --rf-accent: #b01f2e;
+  --rf-accent-dark: #8b1723;
+  --rf-accent-soft: #f6e7e9;
+
+  /* Edges */
+  --rf-line: #c3cad3;
+  --rf-line-strong: #8d97a3;
+
+  /* Type */
+  --rf-font: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --rf-font-display: "Anybody", "Hanken Grotesk", system-ui, sans-serif;
+  --rf-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --rf-motion: 180ms;
+  --rf-ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* The one content edge */
+  --rf-content: min(1200px, 100% - 2 * clamp(1rem, 4vw, 3rem));
+  --rf-reading: 68ch;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--ss-group, 1rem) 0;
+  font-family: var(--rf-font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+}
+
+h3 {
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.28rem);
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: var(--rf-reading);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--rf-accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--rf-accent-dark);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rf-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--rf-mono);
+  font-size: 0.94em;
+}
+
+::selection {
+  background: var(--rf-accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--rf-accent);
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: inset-block-start var(--rf-motion) var(--rf-ease);
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.ss-header {
+  background: var(--rf-surface);
+  border-block-end: 1px solid var(--rf-line);
+}
+
+.ss-header-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 1.25rem;
+  min-block-size: 64px;
+  padding-block: 0.55rem;
+  width: var(--rf-content);
+  margin-inline: auto;
+}
+
+.ss-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--rf-text);
+  text-decoration: none;
+  font-family: var(--rf-font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  min-inline-size: 0;
+  margin-inline-end: auto;
+}
+
+.ss-brand:hover {
+  color: var(--rf-accent);
+}
+
+.ss-brand-mark {
+  inline-size: 30px;
+  block-size: 30px;
+  flex: none;
+  border-radius: 5px;
+}
+
+.ss-brand-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ss-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ss-nav-link {
+  color: var(--rf-text-soft);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+  padding-block: 0.4rem;
+}
+
+.ss-nav-link:hover {
+  color: var(--rf-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.ss-nav-link[aria-current="page"] {
+  color: var(--rf-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--rf-accent);
+}
+
+.ss-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+/* The kit's own disclosure menus (phone drawer, overflow group) */
+.ss-header-menu,
+.ss-header-group {
+  position: relative;
+}
+
+.ss-header-menu > summary,
+.ss-header-group > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--rf-line);
+  border-radius: 8px;
+  background: var(--rf-surface);
+  color: var(--rf-text);
+}
+
+.ss-header-menu > summary::-webkit-details-marker,
+.ss-header-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ss-header-menu > summary:hover,
+.ss-header-group > summary:hover {
+  border-color: var(--rf-accent);
+  color: var(--rf-accent);
+}
+
+.ss-header-drawer,
+.ss-header-drop {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 0.5rem);
+  z-index: 30;
+  display: grid;
+  gap: 0.15rem;
+  min-inline-size: 15rem;
+  padding: 0.5rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(20, 24, 29, 0.14);
+}
+
+.ss-header-drawer a,
+.ss-header-drop a {
+  display: block;
+  padding: 0.65rem 0.7rem;
+  border-radius: 7px;
+  color: var(--rf-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ss-header-drawer a:hover,
+.ss-header-drop a:hover {
+  background: var(--rf-surface-3);
+  color: var(--rf-accent);
+}
+
+@media (max-width: 860px) {
+  .ss-header-row {
+    min-block-size: 58px;
+    gap: 0.6rem;
+  }
+
+  .ss-header-nav {
+    display: none;
+  }
+
+  .ss-brand {
+    font-size: 0.95rem;
+    max-inline-size: 62%;
+  }
+}
+
+@media (min-width: 861px) {
+  .ss-header-menu {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.ss-footer {
+  margin-block-start: 4rem;
+  background: var(--rf-surface);
+  border-block-start: 1px solid var(--rf-line);
+  padding-block: 2.75rem 2rem;
+}
+
+.ss-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 2rem;
+}
+
+.ss-footer-group-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--rf-font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rf-text-muted);
+}
+
+.ss-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ss-footer-list a {
+  color: var(--rf-text-soft);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.ss-footer-list a:hover {
+  color: var(--rf-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ss-footer-small {
+  margin-block-start: 2.25rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rf-line);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ss-footer-note {
+  margin: 0;
+  color: var(--rf-text-muted);
+  font-size: 0.92rem;
+  max-width: 60ch;
+}
+
+.ss-footer-legal {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+}
+
+.ss-footer-legal a {
+  color: var(--rf-text-soft);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.ss-footer-legal a:hover {
+  color: var(--rf-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* --------------------------------------------------------------------------
+   Page shell and reading sections
+   -------------------------------------------------------------------------- */
+
+.ss-page {
+  display: grid;
+  gap: 0;
+  padding-block: clamp(2rem, 4vw, 3.25rem) 0;
+}
+
+.ss-page-title {
+  margin: 0 0 0.75rem;
+}
+
+.ss-lede {
+  margin: 0 0 2rem;
+  font-size: 1.12rem;
+  color: var(--rf-text-soft);
+  max-width: 62ch;
+}
+
+.ss-legal-head {
+  margin-block-end: 2rem;
+}
+
+.ss-content-section {
+  padding-block: clamp(2rem, 3.6vw, 3rem);
+}
+
+.ss-content-section > h2 {
+  margin-block-end: 0.85rem;
+}
+
+.ss-content-section p {
+  max-width: var(--rf-reading);
+}
+
+.ss-content-section[data-tone="band"] {
+  background: var(--rf-surface);
+}
+
+.ss-content-section[data-tone="quiet"] {
+  background: var(--rf-surface-3);
+}
+
+.ss-item-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+  max-width: var(--rf-reading);
+}
+
+.ss-item-list li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ss-item-title {
+  font-weight: 600;
+  color: var(--rf-text);
+}
+
+.ss-step-list {
+  counter-reset: rf-step;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+  max-width: var(--rf-reading);
+}
+
+.ss-step-list > li {
+  counter-increment: rf-step;
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0 0.85rem;
+  align-items: start;
+}
+
+.ss-step-list > li::before {
+  content: counter(rf-step);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--rf-accent);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.ss-step-list > li > * {
+  grid-column: 2;
+}
+
+.ss-step-list > li > *:first-child {
+  grid-column: 2;
+}
+
+.ss-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+.ss-table caption {
+  padding-block-end: 0.6rem;
+  text-align: start;
+  font-weight: 600;
+  color: var(--rf-text);
+}
+
+.ss-table th,
+.ss-table td {
+  padding: 0.6rem 0.85rem;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--rf-line);
+}
+
+.ss-table th {
+  font-weight: 600;
+  color: var(--rf-text);
+  background: var(--rf-surface-3);
+}
+
+.ss-table td code {
+  font-size: 0.92rem;
+}
+
+.ss-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* FAQ */
+.ss-faq {
+  display: grid;
+  gap: 0;
+  max-width: var(--rf-reading);
+}
+
+.ss-faq-item {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--rf-line);
+}
+
+.ss-faq-item:last-child {
+  border-block-end: 0;
+}
+
+.ss-faq-q {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: var(--rf-font);
+}
+
+.ss-faq-a {
+  margin: 0;
+  color: var(--rf-text-soft);
+}
+
+/* Closing action: one underlined link with the tool's own verb */
+.ss-closing-action {
+  padding-block: clamp(2rem, 3.6vw, 3rem);
+}
+
+.ss-closing-action a,
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: var(--rf-font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--rf-motion) var(--rf-ease),
+    border-color var(--rf-motion) var(--rf-ease), color var(--rf-motion) var(--rf-ease);
+}
+
+.ss-btn-primary,
+.rf-primary {
+  background: var(--rf-accent);
+  color: #fff;
+}
+
+.ss-btn-primary:hover,
+.rf-primary:hover {
+  background: var(--rf-accent-dark);
+  color: #fff;
+}
+
+.ss-btn-primary:active,
+.rf-primary:active {
+  background: #74121d;
+}
+
+.ss-btn-secondary {
+  background: var(--rf-surface);
+  color: var(--rf-text);
+  border-color: var(--rf-line-strong);
+}
+
+.ss-btn-secondary:hover {
+  border-color: var(--rf-accent);
+  color: var(--rf-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Contact form
+   -------------------------------------------------------------------------- */
+
+.ss-contact-block {
+  max-width: 44rem;
+}
+
+.ss-contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.ss-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ss-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.ss-input,
+.ss-textarea {
+  inline-size: 100%;
+  min-block-size: 46px;
+  padding: 0.6rem 0.75rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 8px;
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.ss-textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+.ss-input:focus,
+.ss-textarea:focus {
+  border-color: var(--rf-accent);
+}
+
+.ss-status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--rf-text-soft);
+  min-block-size: 1.4em;
+}
+
+.ss-status[data-state="error"] {
+  color: var(--rf-accent-dark);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   The generator instrument
+   -------------------------------------------------------------------------- */
+
+.rf-tool {
+  display: grid;
+  gap: 0;
+  scroll-margin-block-start: 5rem;
+}
+
+.rf-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Before there is a result the card is one column: the form sheet fills it.
+   The result panel only appears beside the fields once a name exists. */
+.rf-card[data-has-result="true"] {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.rf-card-fields {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.4vw, 1.9rem);
+  background: var(--rf-surface);
+}
+
+.rf-card[data-has-result="true"] .rf-card-fields {
+  border-inline-end: 1px solid var(--rf-line);
+}
+
+.rf-card-results {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 2.4vw, 1.9rem);
+  background: var(--rf-surface-3);
+  min-inline-size: 0;
+}
+
+.rf-field {
+  display: grid;
+  gap: 0.32rem;
+  min-inline-size: 0;
+}
+
+.rf-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.rf-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--rf-text);
+}
+
+.rf-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--rf-text-muted);
+  line-height: 1.45;
+}
+
+.rf-hint-space {
+  margin-block: 0.55rem 0;
+}
+
+.rf-input,
+.rf-select {
+  inline-size: 100%;
+  min-block-size: 46px;
+  padding: 0.55rem 0.7rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 8px;
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.rf-input::placeholder {
+  color: var(--rf-text-muted);
+  opacity: 1;
+}
+
+.rf-input:focus,
+.rf-select:focus {
+  border-color: var(--rf-accent);
+  outline: 3px solid var(--rf-accent-soft);
+  outline-offset: 0;
+}
+
+.rf-select-wrap {
+  position: relative;
+  display: grid;
+}
+
+.rf-select {
+  appearance: none;
+  padding-inline-end: 2.25rem;
+}
+
+.rf-select-wrap::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.9rem;
+  inset-block-start: 50%;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  margin-block-start: -0.35rem;
+  border-inline-end: 2px solid var(--rf-text-soft);
+  border-block-end: 2px solid var(--rf-text-soft);
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+/* Folded options */
+.rf-options {
+  border: 1px solid var(--rf-line);
+  border-radius: 9px;
+  background: var(--rf-surface-3);
+  padding-inline: 0.85rem;
+}
+
+.rf-options-summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+}
+
+.rf-options-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rf-options-summary::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid var(--rf-text-soft);
+  border-block-end: 2px solid var(--rf-text-soft);
+  rotate: -45deg;
+  transition: rotate var(--rf-motion) var(--rf-ease);
+  flex: none;
+}
+
+.rf-options[open] > .rf-options-summary::before {
+  rotate: 45deg;
+}
+
+.rf-options-summary:hover {
+  color: var(--rf-accent);
+}
+
+.rf-options-body {
+  display: grid;
+  gap: 0.85rem;
+  padding-block: 0.25rem 0.9rem;
+}
+
+/* Primary action */
+.rf-action-row {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.15rem;
+}
+
+.rf-primary {
+  inline-size: 100%;
+  min-block-size: 52px;
+  border: 0;
+  font-size: 1.02rem;
+  letter-spacing: 0.005em;
+}
+
+/* Not ready: the same crimson hue and the same shape, held back at a
+   lower contrast than the solid fill. The fill stays a crimson (a muted
+   one, never a pink wash, so it never reads as an error) and the label
+   says what is missing. The press still answers by pointing at the first
+   empty field (aria-disabled, not the disabled attribute). */
+.rf-primary[aria-disabled="true"] {
+  background: #7d4750;
+  border: 1px solid #7d4750;
+  color: #f4e6e8;
+  cursor: not-allowed;
+}
+
+.rf-primary[aria-disabled="true"]:hover {
+  background: #7d4750;
+  border-color: #7d4750;
+  color: #f4e6e8;
+}
+
+.rf-primary[aria-disabled="true"]:active {
+  background: #71404a;
+  border-color: #71404a;
+}
+
+.rf-primary[aria-busy="true"] {
+  cursor: progress;
+}
+
+.rf-privacy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--rf-text-muted);
+}
+
+/* Results */
+.rf-label-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rf-sample-tag {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 26px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--rf-accent-soft);
+  color: var(--rf-accent-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.rf-result-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "key copy"
+    "name copy";
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 10px;
+}
+
+.rf-result-key {
+  grid-area: key;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rf-text-muted);
+}
+
+.rf-filename {
+  grid-area: name;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rf-text);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+.rf-copy {
+  grid-area: copy;
+  min-inline-size: 72px;
+  min-block-size: 40px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 8px;
+  background: var(--rf-surface);
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--rf-motion) var(--rf-ease),
+    color var(--rf-motion) var(--rf-ease), background-color var(--rf-motion) var(--rf-ease);
+}
+
+.rf-copy:hover {
+  border-color: var(--rf-accent);
+  color: var(--rf-accent);
+  background: var(--rf-accent-soft);
+}
+
+.rf-copy:active {
+  background: color-mix(in srgb, var(--rf-accent-soft) 70%, var(--rf-accent));
+  color: var(--rf-accent-dark);
+}
+
+.rf-copy-wide {
+  grid-area: unset;
+  inline-size: 100%;
+  margin-block-start: 0.6rem;
+}
+
+/* The 50-character ruler: this site's one signature move */
+.rf-ruler {
+  display: grid;
+  grid-template-columns: repeat(50, minmax(0, 1fr));
+  gap: 1px;
+  block-size: 20px;
+  padding: 2px;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 6px;
+}
+
+.rf-ruler-cell {
+  background: var(--rf-surface-2);
+}
+
+.rf-ruler-cell[data-over] {
+  background: var(--rf-accent);
+}
+
+/* The empty track: the ruler before a name exists. Quiet, but present —
+   it is the instrument the result is measured against. */
+.rf-ruler-empty {
+  inline-size: 100%;
+  background: var(--rf-surface-2);
+}
+
+.rf-ruler-empty .rf-ruler-cell {
+  background: var(--rf-line);
+}
+
+.rf-length {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--rf-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-length strong {
+  color: var(--rf-text);
+}
+
+.rf-warnings {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--rf-accent-dark);
+}
+
+.rf-cleanup {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 10px;
+}
+
+.rf-cleanup-list {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--rf-text-soft);
+}
+
+.rf-email {
+  border: 1px solid var(--rf-line);
+  border-radius: 10px;
+  background: var(--rf-surface);
+  padding-inline: 0.9rem;
+}
+
+.rf-email-summary {
+  cursor: pointer;
+  padding-block: 0.8rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  list-style: none;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rf-email-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rf-email-summary::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid var(--rf-text-soft);
+  border-block-end: 2px solid var(--rf-text-soft);
+  rotate: -45deg;
+  transition: rotate var(--rf-motion) var(--rf-ease);
+  flex: none;
+}
+
+.rf-email[open] > .rf-email-summary::before {
+  rotate: 45deg;
+}
+
+.rf-email-body {
+  margin: 0 0 0.5rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--rf-surface-3);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rf-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin-block-start: 0.15rem;
+}
+
+.rf-secondary,
+.rf-quiet {
+  min-block-size: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 8px;
+  background: var(--rf-surface);
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--rf-motion) var(--rf-ease),
+    color var(--rf-motion) var(--rf-ease), background-color var(--rf-motion) var(--rf-ease);
+}
+
+.rf-secondary:hover,
+.rf-quiet:hover {
+  border-color: var(--rf-accent);
+  color: var(--rf-accent);
+  background: var(--rf-accent-soft);
+}
+
+.rf-secondary:active,
+.rf-quiet:active {
+  background: color-mix(in srgb, var(--rf-accent-soft) 70%, var(--rf-accent));
+}
+
+.rf-quiet {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 500;
+}
+
+.rf-quiet:hover {
+  background: transparent;
+  color: var(--rf-accent-dark);
+}
+
+/* The worked example: a separate strip below the tool, labelled as a
+   sample, so the result slot stays empty until a real name exists. */
+.rf-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.1rem;
+  background: var(--rf-surface-2);
+  border-radius: var(--rf-radius);
+}
+
+.rf-sample-text {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.rf-sample-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--rf-accent-dark);
+}
+
+.rf-sample-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--rf-text-muted);
+  max-width: 62ch;
+}
+
+/* The result lands with a short arrival */
+@keyframes rf-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rf-card-results[data-state="success"] {
+  animation: rf-result-in 260ms var(--rf-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-card-results[data-state="success"] {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phone: the tool still comes first and fits
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .rf-card,
+  .rf-card[data-has-result="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rf-card-fields {
+    border-inline-end: 0;
+  }
+
+  .rf-card[data-has-result="true"] .rf-card-fields {
+    border-block-end: 1px solid var(--rf-line);
+  }
+
+  .rf-sample {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rf-sample .rf-secondary {
+    inline-size: 100%;
+    min-block-size: 44px;
+  }
+
+  .rf-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .rf-ruler {
+    block-size: 16px;
+  }
+
+  .rf-result-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "key"
+      "name"
+      "copy";
+    justify-items: start;
+    gap: 0.3rem;
+  }
+
+  .rf-copy {
+    inline-size: 100%;
+    min-block-size: 44px;
+  }
+
+  .ss-footer-columns {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The home and tool page head: one compact line above the tool
+   -------------------------------------------------------------------------- */
+
+.rf-hero {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
+  width: var(--rf-content);
+  margin-inline: auto;
+}
+
+.rf-hero h1 {
+  margin: 0;
+  max-width: 22ch;
+}
+
+.rf-hero-line {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--rf-text-soft);
+  max-width: 60ch;
+}
+
+.rf-hero-wrap {
+  background: var(--rf-bg);
+}
+
+/* The tool's own band, so the instrument reads as the protagonist */
+.rf-tool-band {
+  padding-block: 0 clamp(1.5rem, 3vw, 2.5rem);
+  width: var(--rf-content);
+  margin-inline: auto;
 }

@@ -85,6 +85,21 @@
           "body": "There is no sign-up step and no profile, so there is no account identifier tied to a name you typed."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.",
+      "items": [
+        {
+          "title": "What stays on your device",
+          "body": "Your first name, last name, job title, date, separator and any employer-requested file name are read in your own browser page. They are never sent to this site or to any other host."
+        },
+        {
+          "title": "What a job record holds",
+          "body": "A job record holds the tool that ran, the time it took and whether it produced a result. It holds no name, no address and no file content, so it cannot be traced back to you."
+        }
+      ]
     }
   ],
   "faq": [
