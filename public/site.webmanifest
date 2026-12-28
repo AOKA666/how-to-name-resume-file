@@ -1,0 +1,16 @@
+{
+  "name": "How to Name Resume File",
+  "short_name": "How to Name Resume File",
+  "description": "Free resume file name generator: type your name and get a professional file name you can copy straight into an application form. Every naming rule sourced and dated.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e7eaee",
+  "theme_color": "#e7eaee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "How to Name Resume File: Terms of Service",
+  "description": "The terms for using How to Name Resume File: what the site provides, what it does not promise, and how your use of the guides and generator is handled.",
+  "h1": "How to Name Resume File Terms of Service",
+  "heroText": "These terms cover the use of this site's guides and its file name generator, and what the site does and does not promise.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-this-site",
+      "title": "Using this site",
+      "body": "You may read the guides and use the generator for your own job applications.",
+      "items": [
+        {
+          "title": "Personal use",
+          "body": "The names the tool produces are for your own applications and for people you are helping with their own."
+        },
+        {
+          "title": "Attribution",
+          "body": "You do not need permission to use a file name it produces. You may quote short passages with a link back to the page you took them from."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-provides",
+      "title": "What this site provides",
+      "body": "Naming guidance and a browser-based tool.",
+      "items": [
+        {
+          "title": "General guidance",
+          "body": "The formats described here are conventions shared by career guides, not rules enforced by a hiring system. An employer's own instruction wins over anything on this site."
+        },
+        {
+          "title": "No employment outcome is promised",
+          "body": "Nothing here guarantees interviews, offers or any result of a job search. The naming advice is administrative: it makes a file easier to identify and attach."
+        }
+      ]
+    },
+    {
+      "id": "limits-of-liability",
+      "title": "Limits of liability",
+      "body": "The service is provided as it is.",
+      "items": [
+        {
+          "title": "No warranty",
+          "body": "The site is provided without warranty of any kind, and the person running it is not liable for any loss arising from its use."
+        },
+        {
+          "title": "Your documents stay yours",
+          "body": "The generator never receives your files. You remain responsible for what you send to an employer and for checking a name before you attach it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if my employer asks for a file name that differs from the format here?",
+      "answer": "Follow the employer's instruction. It overrides any convention on this site, and the generator's employer-requested field returns a name exactly as you type it."
+    },
+    {
+      "question": "Can I use names the tool produces commercially?",
+      "answer": "Yes. The output is yours to use in your own applications and for anyone you are helping with theirs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "How to Name Resume File Terms of Service",
+        "url": "https://site.example/terms/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "How to Name Resume File",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms of Service",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

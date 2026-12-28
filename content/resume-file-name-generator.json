@@ -1,0 +1,200 @@
+{
+  "title": "Resume File Name Format: Examples & Free Generator",
+  "description": "A resume file name format that works with applicant tracking systems: FirstName-LastName-Resume examples, character limits, and a free generator you can run in your browser.",
+  "h1": "Resume File Name Generator",
+  "heroText": "Type your first name, last name and job title, pick a separator, and the page writes one file name in the FirstName-LastName-Resume form, a matching cover letter name, and an email body that names both. It also shows every character it removed and whether the result stayed under the file name character limit of 50. If you need the reasoning before the tool, the guide on [how to name a resume file](/) covers the same rules in full.",
+  "ctas": [
+    {
+      "label": "Generate my file names",
+      "href": "/resume-file-name-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator",
+      "body": "Six fields, one clean answer.",
+      "items": [
+        {
+          "title": "What you type",
+          "body": "First name, last name, job title, an optional date, the separator you prefer, and the situation you are applying for."
+        },
+        {
+          "title": "What you get back",
+          "body": "A copyable resume file name, the matching cover letter file name, an email body naming both files, and a list of anything removed."
+        },
+        {
+          "title": "Where it runs",
+          "body": "In your browser, on your device. No network request, no upload, no sign-up."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the name is built",
+      "body": "The tool works through a fixed order, and each step exists because a real application system trips over one of them.",
+      "steps": [
+        {
+          "title": "4. Length",
+          "body": "A file name character limit of 50 keeps the name readable in an email attachment list. When a name runs past it, the tool shows the shortened version."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Worked examples",
+      "body": "Each row is a real case with the name it produces.",
+      "table": {
+        "caption": "Resume file name examples by situation",
+        "columns": [
+          "Situation",
+          "File name",
+          "Why it is written this way"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Default, no date",
+              "Jane-Doe-Resume.pdf",
+              "The plain form: first name, last name, then Resume."
+            ],
+            "status": "working",
+            "recordKey": "ex-default",
+            "evidenceRefs": [
+              "ev_032",
+              "ev_030"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://fixresume.net/blog/how-to-name-your-resume-file"
+          },
+          {
+            "cells": [
+              "With a job title and date",
+              "Jane-Doe-Marketing-Manager-2026.pdf",
+              "The title tells a recruiter which version this is without opening it."
+            ],
+            "status": "working",
+            "recordKey": "ex-title-date",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://writecv.ai/blog/how-to-name-a-resume-file"
+          },
+          {
+            "cells": [
+              "Job title for a specific posting",
+              "Jane-Doe-Data-Analyst-Resume.pdf",
+              "One file per posting, titled with that posting's job title."
+            ],
+            "status": "working",
+            "recordKey": "ex-per-posting",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "PDF vs Word resume",
+              "Jane-Doe-Resume.pdf vs Jane-Doe-Resume.docx",
+              "Keep the same base name across formats so both openers know they are the same document."
+            ],
+            "status": "working",
+            "recordKey": "ex-pdf-word",
+            "evidenceRefs": [
+              "ev_033",
+              "ev_032"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://writecv.ai/blog/how-to-name-a-resume-file"
+          },
+          {
+            "cells": [
+              "Multiple resume versions",
+              "Jane-Doe-Resume-Software-2026.pdf",
+              "Version the file by content and date, never by writing Final or Final2."
+            ],
+            "status": "working",
+            "recordKey": "ex-versions",
+            "evidenceRefs": [
+              "ev_033",
+              "ev_032"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://writecv.ai/blog/how-to-name-a-resume-file"
+          },
+          {
+            "cells": [
+              "Sent to an ATS file name request",
+              "Jane-Doe-Software-Engineer-2026.pdf",
+              "Many employers ask for a specific pattern; a clear name is what they check first."
+            ],
+            "status": "working",
+            "recordKey": "ex-ats",
+            "evidenceRefs": [
+              "ev_027",
+              "ev_030"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://lite.duckduckgo.com/lite/?q=how+to+name+resume+file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "The tool names files. It does not read, edit or judge the documents you attach, and it cannot tell you whether a particular hiring system will accept a name.",
+      "items": [
+        {
+          "title": "3. It does not check your employer",
+          "body": "The tool follows the naming convention, not a specific portal. If an employer asks for a name, use the employer-requested field and it returns your wording unchanged, as the terms of use explain."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the generator send my name anywhere?",
+      "answer": "No. The page runs entirely in your browser and makes no network request, so the names and titles you type stay on your device until you copy them. The [privacy policy](/privacy/) sets out what is kept and for how long."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Resume File Name Generator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "Builds a resume file name, a matching cover letter file name and an email body naming both files, entirely in the browser.",
+        "url": "https://site.example/resume-file-name-generator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "How to Name Resume File",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Resume File Name Generator",
+            "item": "https://site.example/resume-file-name-generator/"
+          }
+        ]
+      }
+    ]
+  }
+}

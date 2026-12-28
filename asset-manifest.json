@@ -1,0 +1,23 @@
+{
+  "available": [
+    "/images/resume-folder.png",
+    "/images/vision-manifest.json",
+    "/images/entities/example-standard.svg",
+    "/images/entities/example-underscore.svg",
+    "/images/entities/example-multi-role.svg",
+    "/images/entities/example-job-id.svg",
+    "/images/entities/example-uk-cv.svg",
+    "/images/entities/example-email.svg",
+    "/images/entities/example-version-distinct.svg",
+    "/images/entities/src-fixresume-naming.svg",
+    "/images/entities/src-resumonk-naming.svg",
+    "/images/entities/src-writecv-naming.svg",
+    "/images/entities/ex-default.svg",
+    "/images/entities/ex-title-date.svg",
+    "/images/entities/ex-per-posting.svg",
+    "/images/entities/ex-pdf-word.svg",
+    "/images/entities/ex-versions.svg",
+    "/images/entities/ex-ats.svg"
+  ],
+  "missing": []
+}

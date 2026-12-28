@@ -1,0 +1,118 @@
+{
+  "title": "How to Name Resume File: Contact and Corrections",
+  "description": "Send a correction, report a file name that came out wrong, or ask a question about the guides. A working form sits on this page.",
+  "h1": "How to Name Resume File Contact and Corrections",
+  "heroText": "Write a message through the form on this page. Say what you were naming, what the tool gave you, and what you expected, and you will get an answer.",
+  "ctas": [
+    {
+      "label": "Use the generator",
+      "href": "/resume-file-name-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "One kind of message, four things to include.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the first name, last name, job title, date and separator you entered, plus the file name you got and the one you expected."
+        },
+        {
+          "title": "A missing case",
+          "body": "Say the situation you were in, for example a portal that rejected a name, and what it wanted instead."
+        },
+        {
+          "title": "A question about a guide",
+          "body": "Quote the sentence that is unclear and say what you understood it to mean."
+        },
+        {
+          "title": "Anything else about the site",
+          "body": "Say what you were trying to do, and the site owner will route it."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What each message should include",
+      "body": "Three fields, so the message can be acted on without a second round.",
+      "items": [
+        {
+          "title": "Your email address",
+          "body": "So the reply reaches you. It is used for that reply and nothing else."
+        },
+        {
+          "title": "The input you used",
+          "body": "Every field you typed, so the same result can be reproduced."
+        },
+        {
+          "title": "What you expected",
+          "body": "The name you think is right, or the rule you think applies."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some questions belong elsewhere, and saying so saves you a week.",
+      "items": [
+        {
+          "title": "Reviewing or writing your resume",
+          "body": "The site names files. It does not read, edit or score documents."
+        },
+        {
+          "title": "Employer-specific rules",
+          "body": "Only the employer's own posting or portal states what it will accept."
+        },
+        {
+          "title": "Job search strategy",
+          "body": "Which roles to apply to is outside what this site covers."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Messages are read by the person running the site.",
+      "items": [
+        {
+          "title": "Corrections",
+          "body": "A wrong output or an unclear passage is fixed on the page, and the exchange is deleted afterwards."
+        },
+        {
+          "title": "A reply",
+          "body": "Expect an answer by email, and tell us if the problem is urgent when you write."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "How to Name Resume File Contact and Corrections",
+        "url": "https://site.example/contact/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "How to Name Resume File",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact and Corrections",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

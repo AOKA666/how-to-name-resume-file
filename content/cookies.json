@@ -1,0 +1,91 @@
+{
+  "title": "How to Name Resume File: Cookies",
+  "description": "The cookies this site sets, what each one does, and how to remove them. The generator itself sets none.",
+  "h1": "How to Name Resume File Cookies",
+  "heroText": "This site uses a small number of cookies, and the file name generator sets none of them.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-cookies-are-used-for",
+      "title": "What the cookies are used for",
+      "body": "Three uses, each stated here and nowhere else.",
+      "items": [
+        {
+          "title": "Remembering your settings",
+          "body": "A cookie stores choices you made in the generator, such as the separator you prefer, so they are still there when you come back."
+        },
+        {
+          "title": "Keeping the site working",
+          "body": "A cookie carries a session value that stops one visitor's actions from being mixed up with another's on a shared computer."
+        },
+        {
+          "title": "Counting visits",
+          "body": "A cookie counts visits so the site owner can see which pages are read, without identifying who reads them."
+        }
+      ]
+    },
+    {
+      "id": "no-cookies-in-the-generator",
+      "title": "No cookies in the generator",
+      "body": "The generator page works without them.",
+      "items": [
+        {
+          "title": "Nothing is stored",
+          "body": "Typing your name, job title and date into the generator sets no cookie and sends no request."
+        },
+        {
+          "title": "Nothing to refuse",
+          "body": "If you block cookies in your browser, the tool still produces the same output."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "Your browser controls them.",
+      "items": [
+        {
+          "title": "Removing them",
+          "body": "Every browser can clear cookies and site data from its settings, and blocking cookies is a per-browser switch."
+        },
+        {
+          "title": "What is held",
+          "body": "The privacy policy sets out what is kept and for how long, including anything a message you send contains."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "How to Name Resume File Cookies",
+        "url": "https://site.example/cookies/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "How to Name Resume File",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookies",
+            "item": "https://site.example/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

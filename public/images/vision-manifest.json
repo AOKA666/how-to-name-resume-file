@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28T14:29:50.243Z",
+  "assets": {
+    "/images/resume-folder.png": {
+      "path": "/images/resume-folder.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#786959",
+        "#9d8977",
+        "#59534b",
+        "#191a19",
+        "#4a433b"
+      ],
+      "contentDescription": "Person at a desk reviewing and writing on printed documents, with stationery and a glass of water nearby.",
+      "subjectTags": [
+        "documents",
+        "desk",
+        "writing",
+        "workplace",
+        "resume",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-28T14:29:50.243Z",
+      "sourceEtag": "87ab7a974f60ae11b1b2c4ed3e3c2e65"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-28T14:29:50.243Z"
+  }
+}

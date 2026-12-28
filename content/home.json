@@ -1,0 +1,435 @@
+{
+  "title": "How to Name Resume File: Format & Examples",
+  "description": "The simple file name format recruiters expect, plus a free browser tool that builds your resume and cover letter file names, an email body, and a clean PDF name.",
+  "h1": "How to Name Resume File",
+  "heroText": "Name your resume FirstName-LastName-Resume.pdf and name the matching cover letter FirstName-LastName-Cover-Letter.pdf. The file name is one of the few things about your application a recruiter sees before opening it, and most systems keep it in the record for the whole process. Three independent guides give this same answer, so you are not copying one person's habit. The generator below builds both names for you from your own details, and runs in your browser with no account.",
+  "ctas": [
+    {
+      "label": "Build my file names",
+      "href": "/#generator",
+      "primary": true
+    },
+    {
+      "label": "See the examples",
+      "href": "/#examples",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The resume file name answer",
+      "body": "Put your first name, your last name and the word Resume in that order, joined by hyphens, with no spaces and no version marker. That is the resume file naming convention that most guides and hiring systems settle on, and if the posting says CV, use CV in the same slot. The [Resume File Name Generator](/resume-file-name-generator/) builds it from your details while you read this.",
+      "items": [
+        {
+          "title": "Order matters",
+          "body": "Your first name comes first, then your last name, then the word Resume. That order is what makes the file identifiable in a folder sorted alphabetically, and it is the order every guide below uses."
+        },
+        {
+          "title": "Hyphens, not spaces",
+          "body": "Join the parts with hyphens. It is the safest default because spaces turn into %20 in web links and can break older upload boxes."
+        },
+        {
+          "title": "PDF or Word resume",
+          "body": "PDF is the safe default because it keeps your layout on any machine. Use Word only when the posting explicitly asks for a .docx file."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Write your name",
+          "body": "Type the name on your application exactly as it appears on your resume."
+        },
+        {
+          "title": "Add the document type",
+          "body": "Add Resume, or CV when the employer uses that word."
+        },
+        {
+          "title": "Join with hyphens",
+          "body": "Separate the parts with hyphens and add nothing else."
+        }
+      ],
+      "image": {
+        "src": "/images/resume-folder.png",
+        "alt": "A folder of PDF resumes with filenames visible",
+        "credit": "How to Name Resume File"
+      }
+    },
+    {
+      "id": "generator",
+      "title": "Build the name in your browser",
+      "body": "Type your details once and the tool writes the resume file name, the matching cover letter file name, and an email body that names both files. Nothing is uploaded and no account is needed.",
+      "items": [
+        {
+          "title": "You get",
+          "body": "One resume file name in FirstName-LastName-Resume form, one cover letter file name, and an email body that references both."
+        },
+        {
+          "title": "You also see",
+          "body": "A plain list of any illegal file name characters, names longer than 50 characters, and leftover version markers that were removed."
+        },
+        {
+          "title": "Runs locally",
+          "body": "The work happens in your own browser with no network request. The generator is free, and you can use it without signing up."
+        }
+      ],
+      "image": {
+        "src": "/images/resume-folder.png",
+        "alt": "A folder of PDF resumes with filenames visible",
+        "credit": "How to Name Resume File"
+      }
+    },
+    {
+      "id": "examples",
+      "title": "Names you can copy",
+      "body": "Each row shows a real situation and the file name it produces. Change the name and keep the shape.",
+      "table": {
+        "caption": "Resume and cover letter file name examples by situation",
+        "columns": [
+          "Situation",
+          "Resume file name",
+          "Cover letter file name"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Standard application",
+              "Jordan-Rivera-Resume.pdf",
+              "Jordan-Rivera-Cover-Letter.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-standard",
+            "evidenceRefs": [
+              "ev_032",
+              "ev_033"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://fixresume.net/how-to-name-resume-file"
+          },
+          {
+            "cells": [
+              "Using underscores instead",
+              "Jane_Doe_Resume.pdf",
+              "Jane_Doe_Cover_Letter.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-underscore",
+            "evidenceRefs": [
+              "ev_031",
+              "ev_033"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "Two roles, one employer",
+              "Sam-Yeo-ProjectManager-Resume.pdf",
+              "Sam-Yeo-ProjectManager-Cover-Letter.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-multi-role",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "Job posting gives an ID",
+              "Henry-Jones-Resume-13579.pdf",
+              "Henry-Jones-Cover-Letter-13579.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-job-id",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "CV in a UK academic posting",
+              "Sofia-Ivanova-CV-UK.pdf",
+              "Sofia-Ivanova-Cover-Letter-UK.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-uk-cv",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "Email attachment",
+              "Jordan-Rivera-Resume.pdf",
+              "Jordan-Rivera-Cover-Letter.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-email",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "Same name, second version",
+              "Jordan-Rivera-Marketing-Resume.pdf",
+              "Jordan-Rivera-Marketing-Cover-Letter.pdf"
+            ],
+            "status": "working",
+            "recordKey": "example-version-distinct",
+            "evidenceRefs": [
+              "ev_031",
+              "ev_032"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "situations",
+      "title": "Where you are sending it",
+      "body": "The shape of the name changes with the route the file takes. What stays the same is that a recruiter must be able to tell your file from two hundred others at a glance. The [Resume File Name Generator](/resume-file-name-generator/) applies the same rule to every case below.",
+      "items": [
+        {
+          "title": "Online application form",
+          "body": "Paste the name into the upload field as it stands. Some forms show a character counter beside the field, so a short name is easier to confirm than a long one."
+        },
+        {
+          "title": "Email attachment file name",
+          "body": "When you attach the file to an email, the attachment line shows your file name to whoever opens it. Name it once, the same way, and use that same name in the body of the email so the two match."
+        },
+        {
+          "title": "Two documents, one application",
+          "body": "A resume and a cover letter travel together. Name the second one FirstName-LastName-Cover-Letter.pdf so the pair is obvious in an attachment list."
+        }
+      ],
+      "image": {
+        "src": "/images/resume-folder.png",
+        "alt": "A folder of PDF resumes with filenames visible",
+        "credit": "How to Name Resume File"
+      }
+    },
+    {
+      "id": "recruiter-specified-rule",
+      "title": "When the employer names the file",
+      "body": "If the posting or the recruiter asked for a specific file name, use exactly that name. A recruiter specified file name replaces the format above, whatever it looks like.",
+      "items": [
+        {
+          "title": "Copy it exactly",
+          "body": "Keep their spelling, their capitalisation and their extension, even if it breaks the usual pattern."
+        },
+        {
+          "title": "Why the exception exists",
+          "body": "Some systems match an attachment by name. A file renamed on the way in may never reach the reviewer."
+        },
+        {
+          "title": "When nothing is specified",
+          "body": "Then fall back to the default FirstName-LastName-Resume form, and keep the cover letter as its matching pair."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Where this comes from",
+      "body": "Every rule on this page was read from a published guide on 28 December 2026. Where they agree, the rule appears here; where they differ, the difference is in the examples above. If a name here looks wrong for your case, [send the case](/contact/) and it gets checked against these sources.",
+      "items": [
+        {
+          "title": "Illegal file name characters",
+          "body": "Keep the file name to letters, numbers, hyphens and underscores. The sources advise no special characters beyond hyphens and underscores, and they warn against spaces, brackets and parentheses in file names."
+        },
+        {
+          "title": "File name character limit",
+          "body": "Keep it under about 50 characters. A name that runs long is harder to read in an attachment list and is easier to truncate on the way through."
+        },
+        {
+          "title": "One page, three guides",
+          "body": "The rules on this page were read from the FixResume, Resumonk and WriteCV guides listed above, each read on 28 December 2026."
+        }
+      ],
+      "table": {
+        "caption": "Sources read for this page",
+        "columns": [
+          "Source",
+          "URL",
+          "Read on"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "FixResume — How to Name Your Resume File",
+              "https://fixresume.net/how-to-name-resume-file",
+              "2026-12-28"
+            ],
+            "status": "working",
+            "recordKey": "src-fixresume-naming",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://fixresume.net/how-to-name-resume-file"
+          },
+          {
+            "cells": [
+              "Resumonk — What to Name Your Resume File",
+              "https://www.resumonk.com/articles/naming-resume-file",
+              "2026-12-28"
+            ],
+            "status": "working",
+            "recordKey": "src-resumonk-naming",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.resumonk.com/articles/naming-resume-file"
+          },
+          {
+            "cells": [
+              "WriteCV — How to Name a Resume File",
+              "https://writecv.ai/blog/how-to-name-a-resume-file",
+              "2026-12-28"
+            ],
+            "status": "working",
+            "recordKey": "src-writecv-naming",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://writecv.ai/blog/how-to-name-a-resume-file"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      },
+      "image": {
+        "src": "/images/resume-folder.png",
+        "alt": "A folder of PDF resumes with filenames visible",
+        "credit": "How to Name Resume File"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should a resume file name include the job title?",
+      "answer": "Only when you keep more than one version of your resume and need to tell them apart. Applying as a Project Manager and as a Scrum Master makes the role useful: Sam-Yeo-ProjectManager-Resume.pdf. If you hold one version, FirstName-LastName-Resume is cleaner."
+    },
+    {
+      "question": "How long should a resume file name be?",
+      "answer": "About 50 characters including the extension. Some upload systems truncate longer names, and the part that gets cut is usually the tail where your document type sits. If your name plus Resume runs long, shorten the middle rather than dropping your name."
+    },
+    {
+      "question": "Is a PDF or a Word resume better to send?",
+      "answer": "PDF is the safer default because it keeps your layout on any machine. Send a .docx only when the posting asks for one. The file format and the file name are separate decisions, and the name rule stays the same either way."
+    },
+    {
+      "question": "Should the file name match my cover letter?",
+      "answer": "Use the same pattern for both so they travel as a pair: Jordan-Rivera-Resume.pdf and Jordan-Rivera-Cover-Letter.pdf. When the email body names both files, the reader can match them without opening either one."
+    },
+    {
+      "question": "Why is resume_final_v3 a bad file name?",
+      "answer": "It tells the reader the document came out of an untidy editing process, and a filename version number makes two files look like duplicates. If you need to separate versions, put the role or company in the name instead of a number, and keep the final file free of markers."
+    },
+    {
+      "question": "Does the file name affect whether an application is read?",
+      "answer": "No one hires on a file name, and no tool scores it. What it does is make your file identifiable when a recruiter scrolls a list of attachments, find it again weeks later, and open the right document first."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "How to Name Resume File",
+        "url": "https://site.example/",
+        "description": "A free browser tool and reference guide for naming resume and cover letter files.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "How to Name Resume File",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should a resume file name include the job title?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only when you keep more than one version of your resume and need to tell them apart. Applying as a Project Manager and as a Scrum Master makes the role useful: Sam-Yeo-ProjectManager-Resume.pdf. If you hold one version, FirstName-LastName-Resume is cleaner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should a resume file name be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "About 50 characters including the extension. Some upload systems truncate longer names, and the part that gets cut is usually the tail where your document type sits. If your name plus Resume runs long, shorten the middle rather than dropping your name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a PDF or a Word resume better to send?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PDF is the safer default because it keeps your layout on any machine. Send a .docx only when the posting asks for one. The file format and the file name are separate decisions, and the name rule stays the same either way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should the file name match my cover letter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the same pattern for both so they travel as a pair: Jordan-Rivera-Resume.pdf and Jordan-Rivera-Cover-Letter.pdf. When the email body names both files, the reader can match them without opening either one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is resume_final_v3 a bad file name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It tells the reader the document came out of an untidy editing process, and a filename version number makes two files look like duplicates. If you need to separate versions, put the role or company in the name instead of a number, and keep the final file free of markers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the file name affect whether an application is read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No one hires on a file name, and no tool scores it. What it does is make your file identifiable when a recruiter scrolls a list of attachments, find it again weeks later, and open the right document first."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "How to Name Resume File",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/resume-folder.png",
+    "alt": "A folder of PDF resumes with filenames visible",
+    "credit": "How to Name Resume File"
+  }
+}

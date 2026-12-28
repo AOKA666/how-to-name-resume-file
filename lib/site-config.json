@@ -1,0 +1,1135 @@
+{
+  "title": "How to Name Resume File",
+  "description": "Free resume file name generator: type your name and get a professional file name you can copy straight into an application form. Every naming rule sourced and dated.",
+  "brandName": "How to Name Resume File",
+  "domain": "how-to-name-resume-file.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "How to Name Resume File: Format & Examples",
+    "description": "The simple file name format recruiters expect, plus a free browser tool that builds your resume and cover letter file names, an email body, and a clean PDF name.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "How to Name Resume File",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:3303707c5c72bc96f47c3d23adca328c1cdf42697c92a23ab4ca967605f0bd85",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/resume-file-name-generator/",
+    "contentKey": "resume-file-name-generator",
+    "title": "Resume File Name Format: Examples & Free Generator",
+    "description": "A resume file name format that works with applicant tracking systems: FirstName-LastName-Resume examples, character limits, and a free generator you can run in your browser.",
+    "index": true,
+    "canonical": "/resume-file-name-generator/",
+    "navLabel": "Resume File Name Generator",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/resume-file-name-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4e9076bcf187f5c1d0e05a0dab17548b74ec20747cf2056961296038e257ffa1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5f6b9de69fb7e72360f9a72bbda26a1611a86ef2d6a98b29f0336716528b3f1b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "How to Name Resume File: Privacy Policy",
+    "description": "What How to Name Resume File collects, what it stores and how long it keeps it. The generator runs in your browser, so your typed names never leave your device.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:cf94e4f339a831d4eec88b3c9c8b4281dbf5bc1c5a92bcdafb938af5cbb039bd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "How to Name Resume File: Terms of Service",
+    "description": "The terms for using How to Name Resume File: what the site provides, what it does not promise, and how your use of the guides and generator is handled.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:46d72d2a966a60477c7b7bf703ced5f12fc5e03975fa9eba9e08bd425307bf93",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "How to Name Resume File: Contact and Corrections",
+    "description": "Send a correction, report a file name that came out wrong, or ask a question about the guides. A working form sits on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3f04c47d73c4703467eeec7a5b2f3cc867f4b0cdc58f2ae1eddfff05c72959a6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "How to Name Resume File: Cookies",
+    "description": "The cookies this site sets, what each one does, and how to remove them. The generator itself sets none.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "How to Name Resume File: Cookies",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:dd7ec0aae85f3438b606be6e3bd1a21fad1417ae2f1599cb959f31e591faccf9",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
+  "nav": [
+  {
+    "label": "How to Name Resume File",
+    "href": "/"
+  },
+  {
+    "label": "Generator",
+    "href": "/resume-file-name-generator/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e7eaee",
+  "surface": "#ffffff",
+  "text": "#14181d",
+  "accent": "#b01f2e",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "answer",
+    "generator",
+    "examples",
+    "situations",
+    "recruiter-specified-rule",
+    "sources",
+    "faq"
+  ],
+  "density": "compact",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.45,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#e7eaee",
+    "surface": "#ffffff",
+    "text": "#14181d",
+    "accent": "#b01f2e",
+    "secondary": "#dce1e7",
+    "gradient": {
+      "angle": 165,
+      "from": "#e0d2d7",
+      "to": "#d7adb4"
+    },
+    "font": "'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif",
+    "headingFont": "'Anybody', 'Hanken Grotesk', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "input": "",
+    "primary": "",
+    "actions": "",
+    "error": "",
+    "faq": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.3
+    },
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "One name the recruiter reads first.",
+    "lede": "Type your name and get a resume file name you can paste straight into the upload box."
+  },
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "source": "answer",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "两栏表单：左栏字段，右栏结果与标尺；桌面左右并排，窄屏上下堆叠",
+                "capability": "resume-file-name-generator"
+              },
+              {
+                "type": "prose",
+                "variant": "短答案与三步规则，编号步骤用正文大小的数字",
+                "source": "answer",
+                "emphasis": "normal"
+              },
+              {
+                "type": "table",
+                "variant": "情境 → 文件名对照，文件名列等宽",
+                "source": "examples"
+              },
+              {
+                "type": "prose",
+                "variant": "情境清单，无卡片框",
+                "source": "situations",
+                "emphasis": "normal"
+              },
+              {
+                "type": "prose",
+                "source": "recruiter-specified-rule",
+                "emphasis": "normal"
+              },
+              {
+                "type": "table",
+                "variant": "来源与观察日期三列表",
+                "source": "sources"
+              },
+              {
+                "type": "faq",
+                "variant": "问题在正文加一档，答案 68 字符测量",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "variant": "页面收尾一条下划线文字动作，用工具自己的动词，链接回 #generator"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/resume-file-name-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "tool",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "variant": "同一张两栏表单卡，预置分隔符与情境：左栏字段，右栏结果与标尺",
+                  "capability": "resume-file-name-generator"
+                },
+                {
+                  "type": "prose",
+                  "variant": "工具做什么、在哪里运行",
+                  "source": "tool",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "steps",
+                  "variant": "编号步骤，数字与正文同号",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "table",
+                  "variant": "情境 → 文件名对照，文件名列等宽",
+                  "source": "examples"
+                },
+                {
+                  "type": "prose",
+                  "variant": "它不做什么，清单",
+                  "source": "limitations",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "faq",
+                  "variant": "问题在正文加一档，答案 68 字符测量",
+                  "source": "faq"
+                },
+                {
+                  "type": "actions",
+                  "variant": "页面收尾一条下划线文字动作，用工具自己的动词，链接回 #tool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "resume-file-name-generator",
+    "title": "Resume File Name Generator",
+    "jtbd": "From the visitor's first name, last name, job title, optional date, chosen separator and recruitment scenario entered on the page, produce one copyable resume file name in the FirstName-LastName-Resume form together with the matching cover",
+    "inputs": [
+      {
+        "id": "firstname",
+        "kind": "text",
+        "label": "First name",
+        "placeholder": "Jane",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "One to two words, sometimes with a hyphen",
+          "content": "The first name exactly as it appears on the application"
+        }
+      },
+      {
+        "id": "lastname",
+        "kind": "text",
+        "label": "Last name",
+        "placeholder": "Doe",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "One to two words, sometimes with an apostrophe",
+          "content": "The last name exactly as it appears on the application"
+        }
+      },
+      {
+        "id": "jobtitle",
+        "kind": "text",
+        "label": "Job title",
+        "placeholder": "Marketing Manager",
+        "typical": {
+          "kind": "text",
+          "profile": "Zero to four words",
+          "content": "The role being applied for, used to tell versions apart"
+        }
+      },
+      {
+        "id": "separator",
+        "kind": "select",
+        "label": "Separator",
+        "required": true,
+        "options": [
+          {
+            "value": "hyphen",
+            "label": "Hyphen (-)"
+          },
+          {
+            "value": "underscore",
+            "label": "Underscore (_)"
+          },
+          {
+            "value": "space",
+            "label": "Space ( )"
+          }
+        ]
+      },
+      {
+        "id": "date",
+        "kind": "text",
+        "label": "Optional date",
+        "placeholder": "2026",
+        "typical": {
+          "kind": "text",
+          "profile": "Four digits or a date, both accepted",
+          "content": "A year or a full date"
+        }
+      },
+      {
+        "id": "scenario",
+        "kind": "select",
+        "label": "Recruitment scenario",
+        "required": true,
+        "options": [
+          {
+            "value": "direct",
+            "label": "Direct application"
+          },
+          {
+            "value": "recruiter",
+            "label": "Recruiter submission"
+          },
+          {
+            "value": "referral",
+            "label": "Referral"
+          }
+        ]
+      },
+      {
+        "id": "employername",
+        "kind": "text",
+        "label": "Employer requested a name",
+        "placeholder": "Leave empty unless the posting gives one",
+        "typical": {
+          "kind": "text",
+          "profile": "Either empty or a short name with an extension",
+          "content": "The exact file name the posting asks for, or empty"
+        }
+      }
+    ],
+    "output": {
+      "label": "Resume file name, cover letter file name, email body and a list of what was remo",
+      "description": "A monospace resume file name built from the entered parts in the order first name, last name, job title (only when given), Resume, date (only when given), joined by the chosen separator and given a .p"
+    },
+    "acceptance": [
+      {
+        "id": "default-form",
+        "given": {
+          "firstname": "Jane",
+          "lastname": "Doe",
+          "separator": "hyphen",
+          "scenario": "direct"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Jane-Doe-Resume.pdf"
+          },
+          {
+            "kind": "contains",
+            "value": "Jane-Doe-Cover-Letter.pdf"
+          },
+          {
+            "kind": "contains",
+            "value": "Jane-Doe-Resume.pdf"
+          },
+          {
+            "kind": "not-contains",
+            "value": "FINAL"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "job-title-and-date",
+        "given": {
+          "firstname": "Jane",
+          "lastname": "Doe",
+          "jobtitle": "Marketing Manager",
+          "separator": "hyphen",
+          "date": "2026",
+          "scenario": "direct"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Jane-Doe-Marketing-Manager-Resume-2026.pdf"
+          },
+          {
+            "kind": "contains",
+            "value": "Jane-Doe-Marketing-Manager-Cover-Letter-2026.pdf"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "underscore-separator",
+        "given": {
+          "firstname": "Jane",
+          "lastname": "Doe",
+          "separator": "underscore",
+          "scenario": "direct"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Jane_Doe_Resume.pdf"
+          },
+          {
+            "kind": "contains",
+            "value": "Jane_Doe_Cover_Letter.pdf"
+          },
+          {
+            "kind": "not-contains",
+            "value": "Jane-Doe"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "illegal-characters-and-version-m",
+        "given": {
+          "firstname": "Jane",
+          "lastname": "O'Brien",
+          "jobtitle": "Account Manager FINAL_v3",
+          "separator": "hyphen",
+          "scenario": "direct"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Jane-OBrien-Account-Manager-Resume.pdf"
+          },
+          {
+            "kind": "not-contains",
+            "value": "FINAL"
+          },
+          {
+            "kind": "not-contains",
+            "value": "v3"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "over-fifty-characters",
+        "given": {
+          "firstname": "Bartholomew",
+          "lastname": "Featherstonehaugh",
+          "jobtitle": "Senior Software Engineer",
+          "separator": "hyphen",
+          "date": "2026",
+          "scenario": "direct"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "50"
+          },
+          {
+            "kind": "contains",
+            "value": "Bartholomew"
+          },
+          {
+            "kind": "contains",
+            "value": "Resume.pdf"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Every value is processed in the visitor's own browser page and no request is made with it; nothing typed here is uploaded or stored on a server."
+  },
+  {
+    "id": "employer-specified-name",
+    "title": "Employer-specified file name",
+    "jtbd": "From the employer-specified file name the visitor types into the 'employer requested a name' field, produce that exact file name as the output, and when the field is empty fall back to the default FirstName-LastName-Resume form; all work ru",
+    "inputs": [
+      {
+        "id": "employername",
+        "kind": "text",
+        "label": "Employer requested a name",
+        "placeholder": "Leave empty unless the posting gives one",
+        "typical": {
+          "kind": "text",
+          "profile": "Either empty or a short name with an extension",
+          "content": "The exact file name the posting asks for, or empty"
+        }
+      },
+      {
+        "id": "firstname",
+        "kind": "text",
+        "label": "First name",
+        "placeholder": "Jane",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "One to two words",
+          "content": "The first name exactly as it appears on the application"
+        }
+      },
+      {
+        "id": "lastname",
+        "kind": "text",
+        "label": "Last name",
+        "placeholder": "Doe",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "One to two words",
+          "content": "The last name exactly as it appears on the application"
+        }
+      }
+    ],
+    "output": {
+      "label": "The employer's file name used unchanged, or the default form when the field is e",
+      "description": "When the employer requested a name field holds a value, the resume file name shown is exactly that value, with no cleaning and no extension added, and a line states that the employer's wording is bein"
+    },
+    "acceptance": [
+      {
+        "id": "employer-name-used-verbatim",
+        "given": {
+          "employername": "Henry_Jones_Resume_13579.pdf",
+          "firstname": "Henry",
+          "lastname": "Jones"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Henry_Jones_Resume_13579.pdf"
+          },
+          {
+            "kind": "not-contains",
+            "value": "Henry-Jones-Resume.pdf"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "empty-falls-back-to-default",
+        "given": {
+          "firstname": "Jane",
+          "lastname": "Doe"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Jane-Doe-Resume.pdf"
+          },
+          {
+            "kind": "not-contains",
+            "value": "Using the name the employer asked for"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The employer's requested name is read in the visitor's own browser page and never leaves the device."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From the visitor's first name, last name, job title, optional date, chosen separator and recruitment scenario entered on the page, produce one copyable resume file name in the FirstName-LastName-Resume form together with the matching cover letter file name, an email body that names both files, and a plain list of any illegal characters, length over 50 or leftover version markers that were removed.","From the employer-specified file name the visitor types into the 'employer requested a name' field, produce that exact file name as the output, and when the field is empty fall back to the default FirstName-LastName-Resume form; all work runs in the visitor's browser with no network request."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "6a6496ff98f16d12ba794fd87a4c1345a827ea3442c0abfa65edf899a9e48864",
+  "assetPlan": [
+  {
+    "path": "/images/resume-folder.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "Several loose documents on a desk beside one labelled folder",
+    "source": "https://images.pexels.com/photos/6814526/pexels-photo-6814526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-signing-contract-documents-6814526/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "situations",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "",
+    "caption": "One file with a clear name is easy to spot in a pile of files that all look the same."
+  },
+  {
+    "path": "/images/entities/example-standard.svg",
+    "subject": "Standard application",
+    "purpose": "",
+    "alt": "Standard application",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-standard",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-underscore.svg",
+    "subject": "Using underscores instead",
+    "purpose": "",
+    "alt": "Using underscores instead",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-underscore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-multi-role.svg",
+    "subject": "Two roles, one employer",
+    "purpose": "",
+    "alt": "Two roles, one employer",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-multi-role",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-job-id.svg",
+    "subject": "Job posting gives an ID",
+    "purpose": "",
+    "alt": "Job posting gives an ID",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-job-id",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-uk-cv.svg",
+    "subject": "CV in a UK academic posting",
+    "purpose": "",
+    "alt": "CV in a UK academic posting",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-uk-cv",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-email.svg",
+    "subject": "Email attachment",
+    "purpose": "",
+    "alt": "Email attachment",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-email",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-version-distinct.svg",
+    "subject": "Same name, second version",
+    "purpose": "",
+    "alt": "Same name, second version",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-version-distinct",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/src-fixresume-naming.svg",
+    "subject": "FixResume — How to Name Your Resume File",
+    "purpose": "",
+    "alt": "FixResume — How to Name Your Resume File",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "src-fixresume-naming",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/src-resumonk-naming.svg",
+    "subject": "Resumonk — What to Name Your Resume File",
+    "purpose": "",
+    "alt": "Resumonk — What to Name Your Resume File",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "src-resumonk-naming",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/src-writecv-naming.svg",
+    "subject": "WriteCV — How to Name a Resume File",
+    "purpose": "",
+    "alt": "WriteCV — How to Name a Resume File",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "src-writecv-naming",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-default.svg",
+    "subject": "Default, no date",
+    "purpose": "",
+    "alt": "Default, no date",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-default",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-title-date.svg",
+    "subject": "With a job title and date",
+    "purpose": "",
+    "alt": "With a job title and date",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-title-date",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-per-posting.svg",
+    "subject": "Job title for a specific posting",
+    "purpose": "",
+    "alt": "Job title for a specific posting",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-per-posting",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-pdf-word.svg",
+    "subject": "PDF vs Word resume",
+    "purpose": "",
+    "alt": "PDF vs Word resume",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-pdf-word",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-versions.svg",
+    "subject": "Multiple resume versions",
+    "purpose": "",
+    "alt": "Multiple resume versions",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-versions",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-ats.svg",
+    "subject": "Sent to an ATS file name request",
+    "purpose": "",
+    "alt": "Sent to an ATS file name request",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-ats",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root {\n  --background: #E7EAEE;\n  --surface: #FFFFFF;\n  --surface-alt: #DCE1E7;\n  --text: #14181D;\n  --muted: #4C5764;\n  --line: #8F99A5;\n  --accent: #B01F2E;\n  --on-accent: #FFFFFF;\n  --accent-soft: #F6E3E5;\n  --radius: 10px;\n  --font: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;\n  --display: 'Anybody', 'Hanken Grotesk', system-ui, sans-serif;\n  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n\nbody {\n  background: var(--background);\n  color: var(--text);\n  font-family: var(--font);\n  font-size: 17px;\n  line-height: 1.6;\n}\n\nh1, h2, h3 {\n  font-family: var(--display);\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  text-wrap: balance;\n}\n\np { text-wrap: pretty; }\n\n \n.filename, code, kbd, .tool-result-name {\n  font-family: var(--mono);\n  font-size: 0.95em;\n  letter-spacing: -0.01em;\n  overflow-wrap: anywhere;\n}\n\n.tool-result-name { color: var(--accent); font-weight: 600; }\n\n \n.ruler {\n  display: flex;\n  gap: 2px;\n  align-items: flex-end;\n  height: 14px;\n  margin-top: 10px;\n}\n.ruler span {\n  width: 4px;\n  height: 6px;\n  background: var(--line);\n}\n.ruler span.over { background: var(--accent); height: 14px; }\n\n \n.tool-card {\n  background: var(--surface);\n  border-radius: var(--radius);\n  padding: 24px;\n}\n.tool-card field label { font-size: 15px; color: var(--muted); }\n.tool-card input, .tool-card select {\n  width: 100%;\n  min-height: 48px;\n  border: 2px solid var(--line);\n  border-radius: 8px;\n  background: var(--surface);\n  color: var(--text);\n  padding: 0 12px;\n  font-family: var(--font);\n  font-size: 16px;\n}\n.tool-card input:hover, .tool-card select:hover { border-color: var(--muted); }\n.tool-card input:focus-visible, .tool-card select:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 1px;\n}\n\nbutton.ss-primary {\n  background: var(--accent);\n  color: var(--on-accent);\n  border: none;\n  border-radius: 8px;\n  min-height: 52px;\n  padding: 0 24px;\n  font-weight: 600;\n  font-size: 17px;\n  cursor: pointer;\n}\nbutton.ss-primary:hover { background: #941A28; }\nbutton.ss-primary:active { background: #7E1521; }\nbutton.ss-primary[aria-disabled='true'] {\n  background: var(--accent);\n  color: var(--on-accent);\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n\n \ntable { border-collapse: collapse; width: 100%; }\nth { text-align: left; background: var(--surface-alt); }\nth, td { padding: 10px 12px; }\n\n \n.alert-warning { background: var(--accent-soft); color: var(--text); border-radius: 8px; padding: 12px 14px; }\n\n@media (prefers-reduced-motion: reduce) {\n  * { transition: none !important; animation: none !important; }\n}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "resume-file-name-generator",
+    "employer-specified-name"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
+  "ogImage": "/images/resume-folder.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How to Name Resume File",
+        "href": "/"
+      },
+      {
+        "label": "Resume File Name Generator",
+        "href": "/resume-file-name-generator/"
+      }
+    ]
+  },
+  {
+    "title": "About",
+    "links": [
+      {
+        "label": "Contact and Corrections",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent reference site run by one person, not affiliated with any recruiter or employer. The naming rules were read from the FixResume, Resumonk and WriteCV guides on 28 December 2026; the generator runs in your browser and sends nothing to a server."
+}
