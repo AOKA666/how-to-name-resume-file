@@ -62,6 +62,8 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  /** "aside" puts the section's table beside its prose instead of under it. */
+  tablePosition?: "aside" | "inline";
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 

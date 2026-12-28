@@ -22,7 +22,47 @@ type SectionShape = {
     columns?: string[];
     rows?: { cells?: string[] }[];
   };
+  /** "aside" puts the section's table beside its prose instead of under it, so the section keeps both halves of the width. */
+  tablePosition?: "aside" | "inline";
+  /** The page's own picture for this section, with its alt text. */
+  image?: { src?: string; alt?: string; credit?: string };
 };
+
+/**
+ * The picture the page's own copy names, served in the formats the build made.
+ * The PNG in the content file is the fallback; the derived widths keep a phone
+ * from downloading the full-size file.
+ */
+export function ContentImage({ image }: { image?: { src?: string; alt?: string; credit?: string } }) {
+  const src = image?.src;
+  if (!src) return null;
+  const stem = src.replace(/\.[a-z0-9]+$/i, "");
+  const widths = [480, 960, 1440];
+  return (
+    <figure className="ss-figure">
+      <picture>
+        {widths.map((width) => (
+          <source
+            key={`avif-${width}`}
+            type="image/avif"
+            srcSet={`${stem}.w${width}.avif`}
+            width={width}
+          />
+        ))}
+        {widths.map((width) => (
+          <source
+            key={`webp-${width}`}
+            type="image/webp"
+            srcSet={`${stem}.w${width}.webp`}
+            width={width}
+          />
+        ))}
+        <img src={src} alt={image?.alt ?? ""} loading="lazy" decoding="async" />
+      </picture>
+      {image?.credit ? <figcaption>{image.credit}</figcaption> : null}
+    </figure>
+  );
+}
 
 function prose(text: string): React.ReactNode[] {
   return text
@@ -123,15 +163,25 @@ export function ContentTable({
 export function ContentSection({ section, band }: { section: SectionShape; band?: boolean }) {
   const items = section.items ?? [];
   const steps = section.steps ?? [];
+  const table = section.table ? (
+    <ContentTable
+      caption={section.table.caption}
+      columns={section.table.columns}
+      rows={section.table.rows}
+    />
+  ) : null;
+  const tableAside = section.tablePosition === "aside" && table;
+  const image = section.image ? <ContentImage image={section.image} /> : null;
   return (
     <Section
       id={section.id}
       title={section.title}
       band={band}
-      lead={section.body ? undefined : undefined}
       className="ss-content-section"
+      aside={tableAside}
     >
       {section.body ? prose(section.body) : null}
+      {image}
       {items.length ? (
         <ul className="ss-item-list">
           {items.map((item, index) => (
@@ -152,13 +202,7 @@ export function ContentSection({ section, band }: { section: SectionShape; band?
           ))}
         </ol>
       ) : null}
-      {section.table ? (
-        <ContentTable
-          caption={section.table.caption}
-          columns={section.table.columns}
-          rows={section.table.rows}
-        />
-      ) : null}
+      {tableAside ? null : table}
     </Section>
   );
 }

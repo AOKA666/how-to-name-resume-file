@@ -24,7 +24,37 @@
           "title": "What arrives by email",
           "body": "If you write to the contact page, your message, your email address and any file you attach are kept so a reply can be sent."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where each kind of information goes",
+        "columns": [
+          "Information",
+          "Where it is handled",
+          "Does it leave your device"
+        ],
+        "rows": [
+          [
+            "First name, last name, job title, date, separator, employer-requested file name",
+            "Your own browser page, on your screen",
+            "No"
+          ],
+          [
+            "The finished file name, cover letter name and email body",
+            "Your own browser page, on your screen",
+            "No"
+          ],
+          [
+            "A message you write, your email address, a file you attach",
+            "This site's mailbox, so a reply can be sent",
+            "Yes, only to the person running the site"
+          ],
+          [
+            "An anonymous summary of each job: its length, format and whether it succeeded",
+            "The site's own job record",
+            "Yes, with no name, address or file content attached"
+          ]
+        ]
+      }
     },
     {
       "id": "how-it-is-used",
@@ -93,7 +123,7 @@
       "items": [
         {
           "title": "What stays on your device",
-          "body": "Your first name, last name, job title, date, separator and any employer-requested file name are read in your own browser page. They are never sent to this site or to any other host."
+          "body": "The generator reads every field you type in your own browser page and produces the file name there. No file you attach to a message is opened, moved or stored by the generator."
         },
         {
           "title": "What a job record holds",

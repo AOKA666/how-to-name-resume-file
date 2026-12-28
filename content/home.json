@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "The resume file name answer",
-      "body": "Put your first name, your last name and the word Resume in that order, joined by hyphens, with no spaces and no version marker. That is the resume file naming convention that most guides and hiring systems settle on, and if the posting says CV, use CV in the same slot. The [Resume File Name Generator](/resume-file-name-generator/) builds it from your details while you read this.",
+      "body": "Put your first name, your last name and the word Resume in that order, joined by hyphens, with no spaces and no version marker. That is the resume file naming convention that most guides and hiring systems settle on, and if the posting says CV, use CV in the same slot. The [Resume File Name Generator](/resume-file-name-generator/) builds it from your details while you read this.\n\nA how to name resume file guide only earns its place if it shows the finished name: every example below is a file name you can type straight into your own folder. The same convention appears in published guides such as [FixResume's naming guide](https://fixresume.net/how-to-name-resume-file), and how to name resume file rules rarely differ between them on the parts that decide a file name.",
       "items": [
         {
           "title": "Order matters",
@@ -31,7 +31,7 @@
         },
         {
           "title": "PDF or Word resume",
-          "body": "PDF is the safe default because it keeps your layout on any machine. Use Word only when the posting explicitly asks for a .docx file."
+          "body": "The file format and the file name are separate decisions, and the name rule stays the same either way. Use Word only when the posting explicitly asks for a .docx file."
         }
       ],
       "steps": [
@@ -217,6 +217,44 @@
         "src": "/images/resume-folder.png",
         "alt": "A folder of PDF resumes with filenames visible",
         "credit": "How to Name Resume File"
+      },
+      "table": {
+        "caption": "What the file name looks like for each situation",
+        "columns": [
+          "Situation",
+          "What goes in the name",
+          "Result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One resume, one application",
+              "First name, last name, then Resume",
+              "Jane-Doe-Resume.pdf"
+            ]
+          },
+          {
+            "cells": [
+              "Two versions of the same resume",
+              "The same name, then a version marker",
+              "Jane-Doe-Resume-v2.pdf"
+            ]
+          },
+          {
+            "cells": [
+              "The posting asks for a CV",
+              "First name, last name, then CV",
+              "Jane-Doe-CV.pdf"
+            ]
+          },
+          {
+            "cells": [
+              "Two jobs, same person",
+              "Company or role before the version marker",
+              "Jane-Doe-Marketing-Resume.pdf"
+            ]
+          }
+        ]
       }
     },
     {
@@ -313,7 +351,8 @@
         "src": "/images/resume-folder.png",
         "alt": "A folder of PDF resumes with filenames visible",
         "credit": "How to Name Resume File"
-      }
+      },
+      "tablePosition": "aside"
     }
   ],
   "faq": [

@@ -115,6 +115,11 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
   return (
     <>
       <div
+        className="rf-tool"
+        data-capability={toolId}
+        data-operation="resume-file-name-generator"
+      >
+      <div
         className="rf-card"
         data-tool={toolId}
         data-mode={mode}
@@ -134,6 +139,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
               }}
               className="rf-input"
               type="text"
+              data-tool-input="firstname"
               autoComplete="given-name"
               placeholder={t.firstPlaceholder}
               value={input.firstname}
@@ -151,6 +157,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
               }}
               className="rf-input"
               type="text"
+              data-tool-input="lastname"
               autoComplete="family-name"
               placeholder={t.lastPlaceholder}
               value={input.lastname}
@@ -168,6 +175,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
               <select
                 id={`${toolId}-separator`}
                 className="rf-select"
+                data-tool-input="separator"
                 value={input.separator}
                 onChange={(e) => set("separator", e.target.value as NamingInput["separator"])}
               >
@@ -185,6 +193,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
               <select
                 id={`${toolId}-scenario`}
                 className="rf-select"
+                data-tool-input="scenario"
                 value={input.scenario}
                 onChange={(e) => set("scenario", e.target.value as NamingInput["scenario"])}
               >
@@ -212,6 +221,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
                 id={`${toolId}-jobtitle`}
                 className="rf-input"
                 type="text"
+                data-tool-input="jobtitle"
                 placeholder={t.rolePlaceholder}
                 value={input.jobtitle}
                 onChange={(e) => set("jobtitle", e.target.value)}
@@ -227,6 +237,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
                 id={`${toolId}-date`}
                 className="rf-input"
                 type="text"
+                data-tool-input="date"
                 inputMode="numeric"
                 placeholder={t.datePlaceholder}
                 value={input.date}
@@ -247,6 +258,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
                   }}
                   className="rf-input"
                   type="text"
+                  data-tool-input="employername"
                   placeholder={t.employerPlaceholder}
                   value={input.employername}
                   onChange={(e) => set("employername", e.target.value)}
@@ -264,6 +276,9 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
             onClick={run}
             aria-disabled={ready ? undefined : true}
             aria-busy={busy || undefined}
+            data-jtbd-action="generate"
+            data-tool-primary="true"
+            data-tool-action="primary"
             data-shipsite-tool-action="generate"
           >
             {busy ? t.actionReady : isEmployer ? (ready ? t.employerActionReady : t.employerActionNotReady) : ready ? t.actionReady : t.actionNotReady}
@@ -373,7 +388,6 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
           </>
         </div>
       ) : null}
-      </div>
 
       <div className="rf-sample" data-shipsite-sample="resume-file-name-generator">
         <div className="rf-sample-text">
@@ -385,9 +399,12 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
           className="rf-secondary"
           onClick={loadSample}
           data-shipsite-tool-control="load-sample"
+          data-shipsite-example
         >
           {t.sampleLoad}
         </button>
+      </div>
+      </div>
       </div>
     </>
   );
