@@ -52,7 +52,7 @@ export function ResumeFileNameGeneratorPage({ content, config }: NativeRouteProp
             {(how.steps ?? []).map((step, index) => (
               <li key={`${how.id}-${index}`} className="rf-step">
                 <h3 className="rf-step-title">{step.title}</h3>
-                <p className="rf-step-body">{step.body}</p>
+                <p className="rf-step-body">{renderCopy(step.body)}</p>
               </li>
             ))}
           </ol>
@@ -129,3 +129,21 @@ export function ResumeFileNameGeneratorPage({ content, config }: NativeRouteProp
 }
 
 export default ResumeFileNameGeneratorPage;
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}

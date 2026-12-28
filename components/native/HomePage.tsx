@@ -64,7 +64,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
               {generator.items.map((item, index) => (
                 <li key={index}>
                   {item.title ? <h3 className="ss-item-title">{item.title}</h3> : null}
-                  {item.body ? <p>{item.body}</p> : null}
+                  {item.body ? <p>{renderCopy(item.body)}</p> : null}
                 </li>
               ))}
             </ul>
@@ -102,3 +102,21 @@ export function HomePage({ content, config }: NativeRouteProps) {
 }
 
 export default HomePage;
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}
