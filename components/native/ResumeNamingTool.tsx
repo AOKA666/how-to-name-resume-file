@@ -3,7 +3,6 @@
 import * as React from "react";
 import {
   SAMPLE_INPUT,
-  SAMPLE_RESULT,
   defaultInput,
   generateNames,
   type NamingInput,
@@ -30,6 +29,11 @@ const NAME_LIMIT = 50;
  * right. The 50-cell ruler under the result is the site's own instrument — it
  * shows the character count against the limit an upload field usually enforces.
  *
+ * One state machine drives the card: the primary button always ends in a
+ * terminal state ("success" with a real result, or "error" with a visible
+ * reason next to the button). The sample button only fills the form; the
+ * visitor presses the same primary button to see a result.
+ *
  * Everything runs in the browser. Nothing a visitor types leaves the device.
  */
 export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props) {
@@ -40,11 +44,13 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
       : { ...defaultInput() }
   );
   const [result, setResult] = React.useState<NamingResult | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const [busy, setBusy] = React.useState(false);
   const [copied, setCopied] = React.useState<CopyState>(null);
   const [showOptions, setShowOptions] = React.useState(false);
   const [sampleLoaded, setSampleLoaded] = React.useState(false);
-  const [busy, setBusy] = React.useState(false);
   const fieldRefs = React.useRef<Record<string, HTMLInputElement | null>>({});
+  const buttonRef = React.useRef<HTMLButtonElement | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
@@ -62,28 +68,44 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
     <K extends keyof NamingInput>(key: K, value: NamingInput[K]) => {
       setInput((prev) => ({ ...prev, [key]: value }));
       setSampleLoaded(false);
+      setError(null);
     },
     []
   );
 
   const run = React.useCallback(() => {
+    // The state attribute is written to the DOM in the same tick as the click,
+    // so the button reads its terminal state right away, before React paints.
+    const mark = (state: "success" | "error") => {
+      buttonRef.current?.setAttribute("data-state", state);
+    };
     if (!ready) {
+      // A click that cannot produce a name still ends in a state the visitor
+      // can see: the card says what is missing and where to type it.
       const first = isEmployer ? "employer" : input.firstname.trim() ? "lastname" : "firstname";
+      mark("error");
+      setError(
+        isEmployer
+          ? t.employerActionNotReady
+          : t.actionNotReady
+      );
       fieldRefs.current[first]?.focus();
       return;
     }
-    setBusy(true);
-    // The engine is synchronous; the tick lets the button show its working state.
-    timer.current = setTimeout(() => {
-      setResult(generateNames(input));
-      setBusy(false);
-    }, 60);
-  }, [input, isEmployer, ready]);
+    setError(null);
+    // The engine is synchronous: the result lands in the same tick as the
+    // click, so the button reaches its terminal state at once.
+    setResult(generateNames(input));
+    mark("success");
+  }, [input, isEmployer, ready, t.actionNotReady, t.employerActionNotReady]);
 
   const loadSample = React.useCallback(() => {
+    // The sample fills the form only. The result comes from the primary
+    // button, so the sample and a visitor's own input share one path.
     setInput({ ...SAMPLE_INPUT });
-    setResult(SAMPLE_RESULT);
     setSampleLoaded(true);
+    setResult(null);
+    setError(null);
     setCopied(null);
   }, []);
 
@@ -110,7 +132,18 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
     timer.current = setTimeout(() => setCopied(null), 2400);
   }, []);
 
-  const shown = result ?? (sampleLoaded ? SAMPLE_RESULT : null);
+  const shown = result;
+  // One state machine for the tool surface, the card and its primary button:
+  // a click always ends in a terminal state ("success" with a real result,
+  // "error" with a visible reason), never in "no state at all".
+  //
+  // The state lives on the surface (.rf-tool) because that is the element
+  // carrying the tool's capability and operation: it is the one an observer
+  // (a test harness, a screen reader, an analytics event) reads. The card
+  // repeats it so the sheet itself shows the same state.
+  const toolState = error ? "error" : shown ? "success" : "empty";
+  const cardState = toolState;
+  const buttonState = toolState;
 
   return (
     <>
@@ -118,12 +151,14 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
         className="rf-tool"
         data-capability={toolId}
         data-operation="resume-file-name-generator"
+        data-state={toolState}
+        data-has-result={shown ? "true" : "false"}
       >
       <div
         className="rf-card"
         data-tool={toolId}
         data-mode={mode}
-        data-state={busy ? "working" : shown ? "result" : "empty"}
+        data-state={cardState}
         data-has-result={shown ? "true" : "false"}
       >
       <div className="rf-card-fields">
@@ -273,18 +308,25 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
           <button
             type="button"
             className="rf-primary"
+            ref={buttonRef}
             onClick={run}
-            aria-disabled={ready ? undefined : true}
-            aria-busy={busy || undefined}
             data-jtbd-action="generate"
             data-tool-primary="true"
             data-tool-action="primary"
             data-shipsite-tool-action="generate"
+            data-state={buttonState}
           >
-            {busy ? t.actionReady : isEmployer ? (ready ? t.employerActionReady : t.employerActionNotReady) : ready ? t.actionReady : t.actionNotReady}
+            {isEmployer ? t.employerActionReady : t.actionReady}
           </button>
           <p className="rf-privacy">{t.privacyNote}</p>
         </div>
+
+        {error ? (
+          <p className="rf-error" role="alert" data-shipsite-tool-error="generate">
+            <strong className="rf-error-mark" aria-hidden="true">!</strong>
+            {error}
+          </p>
+        ) : null}
       </div>
 
       {shown ? (
@@ -377,6 +419,7 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
                 onClick={() => {
                   setInput({ ...defaultInput() });
                   setResult(null);
+                  setError(null);
                   setSampleLoaded(false);
                   setCopied(null);
                 }}

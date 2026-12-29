@@ -885,6 +885,62 @@ kbd {
   cursor: progress;
 }
 
+/* Errors: impossible to miss. The notice sits right under the primary
+   button, in the visitor's field of view, with a strong colour and a mark,
+   never as a quiet line of muted text. */
+.rf-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid #8c1d18;
+  border-inline-start-width: 6px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #7a1613;
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rf-error-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  border-radius: 50%;
+  background: #8c1d18;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The card and its primary button carry the same terminal state. */
+.rf-card[data-state="error"] .rf-card-fields {
+  border-color: #8c1d18;
+}
+
+.rf-primary[data-state="error"] {
+  background: #8c1d18;
+  border: 1px solid #8c1d18;
+  color: #ffffff;
+}
+
+.rf-primary[data-state="error"]:hover {
+  background: #7a1613;
+  border-color: #7a1613;
+  color: #ffffff;
+}
+
+.rf-primary[data-state="success"] {
+  background: #14663f;
+  border: 1px solid #14663f;
+  color: #ffffff;
+}
+
 .rf-privacy {
   margin: 0;
   font-size: 0.85rem;
