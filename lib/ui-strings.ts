@@ -60,6 +60,9 @@ export type UiStrings = {
     sampleNotice: string;
     sampleHeading: string;
     sampleCaption: string;
+    sampleOutputLabel: string;
+    sampleResumeLabel: string;
+    sampleCoverLabel: string;
 
     copyAll: string;
     copyOne: string;
@@ -126,15 +129,17 @@ const strings: UiStrings = {
     sampleLoad: "Load this sample",
     sampleNotice: "Sample loaded. Edit any field to make it yours.",
     sampleHeading: "See a worked example",
-    sampleCaption:
-      "Jordan Rivera, applying for a marketing manager role, using the hyphen format. Load it, then edit any field to make it yours.",
+    sampleCaption: "Jane Doe, Marketing Manager, hyphen format, 2026.",
+    sampleOutputLabel: "What the sample gives you",
+    sampleResumeLabel: "Resume",
+    sampleCoverLabel: "Cover letter",
 
     copyAll: "Copy all three",
     copyOne: "Copy",
     copied: "Copied to the clipboard",
     copyFailed: "Copy failed. Select the text and copy it by hand.",
 
-    privacyNote: "Runs in your browser. Nothing you type is uploaded.",
+    privacyNote: "Runs in your browser. Nothing is uploaded.",
     error: "Something went wrong. Try again."
   },
   common: {

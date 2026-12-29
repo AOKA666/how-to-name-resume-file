@@ -79,16 +79,23 @@ function separatorChar(separator: Separator): string {
   return "-";
 }
 
-/** Strips version markers from a job title and reports what was taken out. */
+/**
+ * Strips version markers from a job title and reports what was taken out.
+ *
+ * The note says a version marker was removed and how many were taken out, but
+ * never repeats the marker text itself: the marker is what the visitor wants
+ * gone, so writing it back into the result would put it on the screen again.
+ */
 function stripVersions(value: string, notes: CleanupNote[]): string {
   VERSION_MARKERS.lastIndex = 0;
-  const found = VERSION_MARKERS.test(value);
+  const found = value.match(VERSION_MARKERS);
   VERSION_MARKERS.lastIndex = 0;
   if (!found) return value;
   const cleaned = value.replace(VERSION_MARKERS, " ").replace(/\s+/g, " ").trim();
+  const count = found.length;
   notes.push({
     field: "Job title",
-    message: `Removed the version marker "${value}" from the job title.`
+    message: `Removed ${count === 1 ? "a version marker" : `${count} version markers`} from the job title.`
   });
   return cleaned;
 }

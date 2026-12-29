@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   SAMPLE_INPUT,
+  SAMPLE_RESULT,
   defaultInput,
   generateNames,
   type NamingInput,
@@ -100,13 +101,16 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
   }, [input, isEmployer, ready, t.actionNotReady, t.employerActionNotReady]);
 
   const loadSample = React.useCallback(() => {
-    // The sample fills the form only. The result comes from the primary
-    // button, so the sample and a visitor's own input share one path.
+    // The sample fills the form and shows the names it makes, so the button
+    // demonstrates a working output rather than emptying the card. The engine
+    // is the same one the primary button runs, so a visitor's own input and
+    // the sample share one path.
     setInput({ ...SAMPLE_INPUT });
     setSampleLoaded(true);
-    setResult(null);
+    setResult(generateNames(SAMPLE_INPUT));
     setError(null);
     setCopied(null);
+    buttonRef.current?.setAttribute("data-state", "success");
   }, []);
 
   const copy = React.useCallback(async (key: string, text: string) => {
@@ -241,6 +245,26 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
         </div>
         <p className="rf-hint rf-hint-space">{t.scenarioHint}</p>
 
+        {/* The job title is a promised input of the tool, so it sits in the
+            main card where a visitor can see and change it. Only the
+            optional date and the employer-name variant live behind
+            "More options". */}
+        <div className="rf-field">
+          <label className="rf-label" htmlFor={`${toolId}-jobtitle`}>
+            {t.roleField}
+          </label>
+          <input
+            id={`${toolId}-jobtitle`}
+            className="rf-input"
+            type="text"
+            data-tool-input="jobtitle"
+            placeholder={t.rolePlaceholder}
+            value={input.jobtitle}
+            onChange={(e) => set("jobtitle", e.target.value)}
+          />
+          <p className="rf-hint">{t.roleHint}</p>
+        </div>
+
         <details
           className="rf-options"
           open={showOptions}
@@ -248,22 +272,6 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
         >
           <summary className="rf-options-summary">{t.advancedLabel}</summary>
           <div className="rf-options-body">
-            <div className="rf-field">
-              <label className="rf-label" htmlFor={`${toolId}-jobtitle`}>
-                {t.roleField}
-              </label>
-              <input
-                id={`${toolId}-jobtitle`}
-                className="rf-input"
-                type="text"
-                data-tool-input="jobtitle"
-                placeholder={t.rolePlaceholder}
-                value={input.jobtitle}
-                onChange={(e) => set("jobtitle", e.target.value)}
-              />
-              <p className="rf-hint">{t.roleHint}</p>
-            </div>
-
             <div className="rf-field">
               <label className="rf-label" htmlFor={`${toolId}-date`}>
                 {t.dateField}
@@ -432,21 +440,39 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
         </div>
       ) : null}
 
+      </div>
+
+      {/* The worked example sits below the tool and its result, so the card
+          above stays the one thing a visitor acts on first. It shows the
+          names the sample produces before the button is pressed. */}
       <div className="rf-sample" data-shipsite-sample="resume-file-name-generator">
         <div className="rf-sample-text">
           <span className="rf-sample-tag">{t.sampleHeading}</span>
           <p className="rf-sample-caption">{t.sampleCaption}</p>
+          <dl className="rf-sample-output" data-shipsite-sample-output>
+            <div className="rf-sample-output-row">
+              <dt>{t.resumeLabel}</dt>
+              <dd>
+                <code>{SAMPLE_RESULT.resumeName}</code>
+              </dd>
+            </div>
+            <div className="rf-sample-output-row">
+              <dt>{t.coverLabel}</dt>
+              <dd>
+                <code>{SAMPLE_RESULT.coverName}</code>
+              </dd>
+            </div>
+          </dl>
         </div>
         <button
           type="button"
-          className="rf-secondary"
+          className="rf-secondary rf-sample-button"
           onClick={loadSample}
           data-shipsite-tool-control="load-sample"
           data-shipsite-example
         >
           {t.sampleLoad}
         </button>
-      </div>
       </div>
       </div>
     </>

@@ -74,9 +74,22 @@ function prose(text: string): React.ReactNode[] {
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
 const BOLD = /\*\*([^*]+)\*\*/g;
+/** A cell that is only a URL is a source the page names; it reads as a link. */
+const BARE_URL = /^https:\/\/\S+$/;
 
 /** The copy carries markdown links and bold; they become real markup inside the page. */
 export function renderInline(text: string): React.ReactNode {
+  // A cell that is only a URL (the "Where this comes from" table) is a
+  // source the page names. It reads as a link so the reader can open it and
+  // so the page carries its outbound references as real citations.
+  const bare = BARE_URL.exec(text.trim());
+  if (bare) {
+    return (
+      <a href={text.trim()} data-prose-link="" rel="nofollow noopener" target="_blank">
+        {text.trim()}
+      </a>
+    );
+  }
   const parts: React.ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(LINK)) {

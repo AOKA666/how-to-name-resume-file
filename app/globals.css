@@ -851,6 +851,7 @@ kbd {
 }
 
 .rf-primary {
+  cursor: pointer;
   inline-size: 100%;
   min-block-size: 52px;
   border: 0;
@@ -1209,7 +1210,7 @@ kbd {
   flex-wrap: wrap;
   padding: 0.9rem 1.1rem;
   background: var(--rf-surface-2);
-  border-radius: var(--rf-radius);
+  border-radius: 14px;
 }
 
 .rf-sample-text {
@@ -1230,6 +1231,49 @@ kbd {
   line-height: 1.5;
   color: var(--rf-text-muted);
   max-width: 62ch;
+}
+
+/* The worked example shows the names it produces, so a visitor can read
+   what the tool does before pressing anything. */
+.rf-sample-output {
+  margin: 0.4rem 0 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.rf-sample-output-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+}
+
+.rf-sample-output-row dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--rf-text-muted);
+}
+
+.rf-sample-output-row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rf-sample-output-row code {
+  font-size: 0.92rem;
+  color: var(--rf-text);
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+}
+
+/* The sample is the panel's one job, so its button carries the panel. */
+.rf-sample-button {
+  min-inline-size: 160px;
+  min-block-size: 44px;
+  font-size: 1rem;
 }
 
 /* The result lands with a short arrival */
@@ -1284,6 +1328,10 @@ kbd {
   .rf-sample .rf-secondary {
     inline-size: 100%;
     min-block-size: 44px;
+  }
+
+  .rf-sample-button {
+    min-inline-size: 0;
   }
 
   .rf-field-row {
