@@ -58,7 +58,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           title={generator.title}
           className="ss-tool-caption"
         >
-          {generator.body ? <p>{generator.body}</p> : null}
+          {generator.body ? <p>{renderCopy(generator.body)}</p> : null}
           {generator.items?.length ? (
             <ul className="ss-item-list">
               {generator.items.map((item, index) => (

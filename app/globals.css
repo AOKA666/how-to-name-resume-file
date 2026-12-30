@@ -559,13 +559,29 @@ kbd {
   color: var(--rf-text-soft);
 }
 
-/* Closing action: one underlined link with the tool's own verb */
+/* --------------------------------------------------------------------------
+   The site's one button system: three looks, the same on every page.
+
+   One shape for every button (8px radius, the same type, the same motion),
+   then one of three looks:
+     primary   a crimson fill with white text
+     secondary a white fill with a hairline border
+     quiet     no fill, underlined, for the light actions
+
+   Every button class on the site is named in the shared rules below, so a
+   new page cannot introduce a fourth look by accident.
+   -------------------------------------------------------------------------- */
+
 .ss-closing-action {
   padding-block: clamp(2rem, 3.6vw, 3rem);
 }
 
 .ss-closing-action a,
-.ss-btn {
+.ss-btn,
+.rf-primary,
+.rf-secondary,
+.rf-quiet,
+.rf-copy {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -583,6 +599,7 @@ kbd {
     border-color var(--rf-motion) var(--rf-ease), color var(--rf-motion) var(--rf-ease);
 }
 
+/* Primary: the one filled button on a screen. */
 .ss-btn-primary,
 .rf-primary {
   background: var(--rf-accent);
@@ -600,15 +617,45 @@ kbd {
   background: #74121d;
 }
 
-.ss-btn-secondary {
+/* Secondary: an outlined button beside the primary one. */
+.ss-btn-secondary,
+.rf-secondary,
+.rf-copy {
   background: var(--rf-surface);
   color: var(--rf-text);
   border-color: var(--rf-line-strong);
 }
 
-.ss-btn-secondary:hover {
+.ss-btn-secondary:hover,
+.rf-secondary:hover,
+.rf-copy:hover {
   border-color: var(--rf-accent);
   color: var(--rf-accent);
+  background: var(--rf-accent-soft);
+}
+
+.ss-btn-secondary:active,
+.rf-secondary:active,
+.rf-copy:active {
+  background: color-mix(in srgb, var(--rf-accent-soft) 70%, var(--rf-accent));
+}
+
+/* Quiet: no fill and no border, only the underlined label. */
+.ss-btn-quiet,
+.rf-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--rf-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 500;
+}
+
+.ss-btn-quiet:hover,
+.rf-quiet:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--rf-accent-dark);
 }
 
 /* --------------------------------------------------------------------------
@@ -850,11 +897,11 @@ kbd {
   margin-block-start: 0.15rem;
 }
 
+/* The tool's one primary action: the shared primary look, sized for the
+   card. Only what makes it this button lives here. */
 .rf-primary {
-  cursor: pointer;
   inline-size: 100%;
   min-block-size: 52px;
-  border: 0;
   font-size: 1.02rem;
   letter-spacing: 0.005em;
 }
@@ -999,32 +1046,14 @@ kbd {
   min-inline-size: 0;
 }
 
+/* The copy button shares the secondary look; only its place in the result
+   row and its smaller size are its own. */
 .rf-copy {
   grid-area: copy;
   min-inline-size: 72px;
   min-block-size: 40px;
   padding: 0.4rem 0.8rem;
-  border: 1px solid var(--rf-line-strong);
-  border-radius: 8px;
-  background: var(--rf-surface);
-  color: var(--rf-text);
-  font-family: inherit;
   font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color var(--rf-motion) var(--rf-ease),
-    color var(--rf-motion) var(--rf-ease), background-color var(--rf-motion) var(--rf-ease);
-}
-
-.rf-copy:hover {
-  border-color: var(--rf-accent);
-  color: var(--rf-accent);
-  background: var(--rf-accent-soft);
-}
-
-.rf-copy:active {
-  background: color-mix(in srgb, var(--rf-accent-soft) 70%, var(--rf-accent));
-  color: var(--rf-accent-dark);
 }
 
 .rf-copy-wide {
@@ -1159,35 +1188,18 @@ kbd {
   margin-block-start: 0.15rem;
 }
 
-.rf-secondary,
+/* The sample's button and the tool's quiet action share the shared
+   secondary and quiet looks; only their sizes are their own. */
+.rf-secondary {
+  min-block-size: 44px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
 .rf-quiet {
   min-block-size: 44px;
   padding: 0.5rem 0.9rem;
-  border: 1px solid var(--rf-line-strong);
-  border-radius: 8px;
-  background: var(--rf-surface);
-  color: var(--rf-text);
-  font-family: inherit;
   font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color var(--rf-motion) var(--rf-ease),
-    color var(--rf-motion) var(--rf-ease), background-color var(--rf-motion) var(--rf-ease);
-}
-
-.rf-secondary:hover,
-.rf-quiet:hover {
-  border-color: var(--rf-accent);
-  color: var(--rf-accent);
-  background: var(--rf-accent-soft);
-}
-
-.rf-secondary:active,
-.rf-quiet:active {
-  background: color-mix(in srgb, var(--rf-accent-soft) 70%, var(--rf-accent));
-}
-
-.rf-quiet {
   border-color: transparent;
   background: transparent;
   text-decoration: underline;
@@ -1196,6 +1208,7 @@ kbd {
 }
 
 .rf-quiet:hover {
+  border-color: transparent;
   background: transparent;
   color: var(--rf-accent-dark);
 }

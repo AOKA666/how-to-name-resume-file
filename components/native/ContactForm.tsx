@@ -82,7 +82,7 @@ export default function ContactForm() {
         />
       </div>
 
-      <button className="ss-button ss-button-primary" type="submit" aria-busy={busy}>
+      <button className="ss-btn ss-btn-primary" type="submit" aria-busy={busy}>
         {busy ? "Sending…" : "Send message"}
       </button>
 
