@@ -36,6 +36,18 @@
       "body": "The tool works through a fixed order, and each step exists because a real application system trips over one of them.",
       "steps": [
         {
+          "title": "1. Your name",
+          "body": "First name and last name come first, in that order, so the file sorts by person before anything else. The engine reads the names you type and strips the characters a file name cannot hold."
+        },
+        {
+          "title": "2. The job title",
+          "body": "The role you are applying for follows your name. It tells a recruiter which version this is without opening it, and any version marker such as Final or copy is removed rather than renamed."
+        },
+        {
+          "title": "3. The document type",
+          "body": "Resume or Cover Letter comes next, so two files from the same application never look alike. The cover letter name always matches the resume name, with the document type swapped."
+        },
+        {
           "title": "4. Length",
           "body": "A file name character limit of 50 keeps the name readable in an email attachment list. When a name runs past it, the tool shows the shortened version."
         }

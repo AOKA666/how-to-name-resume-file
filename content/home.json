@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "The resume file name answer",
-      "body": "Put your first name, your last name and the word Resume in that order, joined by hyphens, with no spaces and no version marker. That is the resume file naming convention that most guides and hiring systems settle on, and if the posting says CV, use CV in the same slot. The [Resume File Name Generator](/resume-file-name-generator/) builds it from your details while you read this.\n\nA how to name resume file guide only earns its place if it shows the finished name: every example below is a file name you can type straight into your own folder. The same convention appears in published guides such as [FixResume's naming guide](https://fixresume.net/how-to-name-resume-file), and how to name resume file rules rarely differ between them on the parts that decide a file name.",
+      "body": "Put your first name, your last name and the word Resume in that order, joined by hyphens, with no spaces and no version marker. That is the resume file naming convention that most guides and hiring systems settle on, and if the posting says CV, use CV in the same slot. The [resume file naming rules](/resume-file-name-generator/) behind this generator build your name from your details while you read this.\n\nA how to name resume file guide only earns its place if it shows the finished name: every example below is a file name you can type straight into your own folder. The same convention appears in published guides such as [FixResume's naming guide](https://fixresume.net/how-to-name-resume-file), and how to name resume file rules rarely differ between them on the parts that decide a file name.",
       "items": [
         {
           "title": "Order matters",
@@ -57,7 +57,7 @@
     {
       "id": "generator",
       "title": "Build the name in your browser",
-      "body": "Type your details once and the tool writes the resume file name, the matching cover letter file name, and an email body that names both files. Nothing is uploaded and no account is needed.",
+      "body": "Type your details once and the tool writes the resume file name, the matching cover letter file name, and an email body that names both files. Nothing is uploaded and no account is needed. The [resume file name generator](/resume-file-name-generator/) sits on its own page if you want it away from this guide.",
       "items": [
         {
           "title": "You get",

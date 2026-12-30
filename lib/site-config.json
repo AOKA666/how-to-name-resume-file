@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:3303707c5c72bc96f47c3d23adca328c1cdf42697c92a23ab4ca967605f0bd85",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/resume-file-name-generator/",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:5f6b9de69fb7e72360f9a72bbda26a1611a86ef2d6a98b29f0336716528b3f1b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/privacy/",
@@ -1153,5 +1153,8 @@
       ]
     }
   ],
-  "footerNote": "An independent reference site run by one person, not affiliated with any recruiter or employer. The naming rules were read from the FixResume, Resumonk and WriteCV guides on 28 December 2026; the generator runs in your browser and sends nothing to a server."
+  "footerNote": "An independent reference site run by one person, not affiliated with any recruiter or employer. The naming rules were read from the FixResume, Resumonk and WriteCV guides on 28 December 2026; the generator runs in your browser and sends nothing to a server.",
+  "attribution": false,
+  "contactEmail": "hello@resumename.online",
+  "googleSiteVerification": "iqaIt7QICGH6yXEkmAcryGCulWMI4YfwUqO8Z90n19k"
 }
