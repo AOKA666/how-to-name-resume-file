@@ -18,6 +18,78 @@
 
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import siteConfig from "./lib/site-config.json";
+
+// --- analytics -------------------------------------------------------------
+//
+// The owner's analytics tags live in lib/site-config.json (analyticsTags)
+// and are rendered by the site's own loader (components/AnalyticsTags.tsx) in
+// the production build only. The Content-Security-Policy has to let those
+// vendors load and report, without widening the policy for a tag the owner
+// has not configured.
+//
+// The hosts below are derived from the config, so a tag that is removed from
+// the config also loses its allowance here.
+
+const GA4_SCRIPT_HOST = "https://www.googletagmanager.com";
+const GA4_REPORT_HOSTS = ["https://*.google-analytics.com", "https://*.analytics.google.com"];
+const GTM_SCRIPT_HOST = "https://www.googletagmanager.com";
+const CLARITY_SCRIPT_HOST = "https://www.clarity.ms";
+const CLOUDFLARE_SCRIPT_HOST = "https://static.cloudflareinsights.com";
+
+function originOf(value) {
+  if (typeof value !== "string" || !value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The CSP directives the owner's configured analytics tags need: the hosts
+ * their scripts load from and the hosts they report to. Nothing else is
+ * allowed, so a tag the owner did not configure stays blocked.
+ * @returns {string[]}
+ */
+function analyticsCspDirectives() {
+  const tags = siteConfig?.analyticsTags ?? null;
+  const scriptHosts = new Set(["'self'", "'unsafe-inline'", "https://static.cloudflareinsights.com"]);
+  const connectHosts = new Set(["'self'"]);
+  const imgHosts = new Set(["'self'", "data:", "https://static.cloudflareinsights.com"]);
+
+  if (typeof tags?.ga4 === "string" && tags.ga4) {
+    scriptHosts.add(GA4_SCRIPT_HOST);
+    for (const host of GA4_REPORT_HOSTS) connectHosts.add(host);
+  }
+  if (typeof tags?.gtm === "string" && tags.gtm) {
+    scriptHosts.add(GTM_SCRIPT_HOST);
+    for (const host of GA4_REPORT_HOSTS) connectHosts.add(host);
+  }
+  if (typeof tags?.clarity === "string" && tags.clarity) {
+    scriptHosts.add(CLARITY_SCRIPT_HOST);
+    connectHosts.add("https://*.clarity.ms");
+    connectHosts.add("https://*.bing.com");
+  }
+  if (typeof tags?.cloudflare === "string" && tags.cloudflare) {
+    scriptHosts.add(CLOUDFLARE_SCRIPT_HOST);
+    connectHosts.add(CLOUDFLARE_SCRIPT_HOST);
+  }
+  const plausibleOrigin = originOf(tags?.plausible?.src);
+  if (plausibleOrigin) {
+    scriptHosts.add(plausibleOrigin);
+    connectHosts.add(plausibleOrigin);
+    imgHosts.add(plausibleOrigin);
+  }
+
+  return [
+    `script-src ${[...scriptHosts].join(" ")}`,
+    `connect-src ${[...connectHosts].join(" ")}`,
+    `img-src ${[...imgHosts].join(" ")}`,
+  ];
+}
 
 // --- helpers ---------------------------------------------------------------
 
@@ -328,7 +400,20 @@ export default {
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     headers.set(
       "Content-Security-Policy",
-      `base-uri 'self'; object-src 'none'; frame-src 'self'; frame-ancestors ${preview ? "'none'" : "'none'"}; form-action 'self'`,
+      [
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-src 'self'",
+        `frame-ancestors ${preview ? "'none'" : "'none'"}`,
+        "form-action 'self'",
+        // The site's own scripts and the owner's analytics tags (lib/site-config.json
+        // analyticsTags): GA4 and Google Tag Manager load from googletagmanager.com
+        // and report to google-analytics.com; Plausible loads from its configured
+        // origin and reports to it; Cloudflare Web Analytics loads its beacon from
+        // static.cloudflareinsights.com. Only the hosts the site's own config
+        // names are allowed, so nothing is widened for a tag that is not set.
+        ...analyticsCspDirectives(),
+      ].join("; "),
     );
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

@@ -1156,5 +1156,12 @@
   "footerNote": "An independent reference site run by one person, not affiliated with any recruiter or employer. The naming rules were read from the FixResume, Resumonk and WriteCV guides on 28 December 2026; the generator runs in your browser and sends nothing to a server.",
   "attribution": false,
   "contactEmail": "hello@resumename.online",
+  "analyticsTags": {
+    "ga4": "G-X13SM33C4M",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "resumename.online"
+    }
+  },
   "googleSiteVerification": "iqaIt7QICGH6yXEkmAcryGCulWMI4YfwUqO8Z90n19k"
 }

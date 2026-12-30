@@ -208,6 +208,20 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics tags. The site's own loader (components/AnalyticsTags.tsx)
+   *  renders them in the production build only; absent or partial means "no tag". */
+  analyticsTags?: {
+    /** Google Analytics 4 measurement id, e.g. "G-XXXXXXX". */
+    ga4?: string | null;
+    /** Google Tag Manager container id. */
+    gtm?: string | null;
+    /** Microsoft Clarity project id. */
+    clarity?: string | null;
+    /** Cloudflare Web Analytics beacon token. */
+    cloudflare?: string | null;
+    /** Plausible: the script URL to load and the domain it reports for. */
+    plausible?: { src?: string | null; domain?: string | null } | null;
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
