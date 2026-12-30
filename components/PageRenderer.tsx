@@ -122,9 +122,13 @@ function latestCheckedAt(content: PageContent): string | null {
 // retain their IDs so other graph nodes keep resolving to the same entity.
 function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
   let hasFaq = false;
+  // A visible answer may carry a markdown link; structured data carries plain
+  // text, so the link's label is kept and its markup is dropped.
+  const plainText = (value: string) =>
+    String(value ?? "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
   const mainEntity = (entries ?? []).map((entry) => ({
-    "@type": "Question", name: entry.question,
-    acceptedAnswer: { "@type": "Answer", text: entry.answer },
+    "@type": "Question", name: plainText(entry.question),
+    acceptedAnswer: { "@type": "Answer", text: plainText(entry.answer) },
   }));
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);

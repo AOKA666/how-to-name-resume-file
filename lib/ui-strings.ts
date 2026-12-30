@@ -87,7 +87,7 @@ const strings: UiStrings = {
     lastField: "Last name",
     lastPlaceholder: "Doe",
     roleField: "Job title",
-    roleHint: "Optional. Added to the name when you are applying for a role.",
+    roleHint: "Optional. Adds the role to the name.",
     rolePlaceholder: "Marketing Manager",
 
     employerField: "File name the employer asked for",
@@ -100,11 +100,11 @@ const strings: UiStrings = {
     separatorSpace: "Space (First Last)",
 
     dateField: "Date",
-    dateHint: "Optional. Added as a year so a second version stands apart.",
+    dateHint: "Optional. A year, to keep a second version apart.",
     datePlaceholder: "2026",
 
     scenarioField: "Who you are sending it to",
-    scenarioHint: "Changes only the email body that comes with the names.",
+    scenarioHint: "Changes the email body, not the names.",
     scenarioDirect: "A company directly",
     scenarioRecruiter: "A recruiter or agency",
     scenarioReferral: "Someone referring you",

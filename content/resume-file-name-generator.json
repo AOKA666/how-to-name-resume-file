@@ -33,11 +33,11 @@
     {
       "id": "how-it-works",
       "title": "How the name is built",
-      "body": "The tool works through a fixed order, and each step exists because a real application system trips over one of them.",
+      "body": "The tool works through a fixed order, and each step exists because a real application system trips over one of them. The rules here come from the same three published guides the home page cites, read on 28 December 2026.",
       "steps": [
         {
           "title": "1. Your name",
-          "body": "First name and last name come first, in that order, so the file sorts by person before anything else. The engine reads the names you type and strips the characters a file name cannot hold."
+          "body": "First name and last name come first, in that order, so the file sorts by person before anything else. Join the parts with hyphens: hyphens survive a web link and an upload box where spaces turn into %20 and can break older forms. Underscores are the safe alternative when a system rejects hyphens. Keep the name to letters, numbers, hyphens and underscores: the characters a file name cannot hold are \\ / : * ? \" < > | , and spaces, brackets and parentheses are best avoided too."
         },
         {
           "title": "2. The job title",
@@ -49,7 +49,26 @@
         },
         {
           "title": "4. Length",
-          "body": "A file name character limit of 50 keeps the name readable in an email attachment list. When a name runs past it, the tool shows the shortened version."
+          "body": "A file name character limit of 50 keeps the name readable in an email attachment list, and a name that runs long is easier to truncate on the way through. When a name runs past the limit, the tool shows the shortened version."
+        }
+      ]
+    },
+    {
+      "id": "where-you-are-sending-it",
+      "title": "Where you are sending it",
+      "body": "The shape of the name changes with the route the file takes. The generator applies the same rule to every case below.",
+      "items": [
+        {
+          "title": "Online application form",
+          "body": "Paste the name into the upload field as it stands. Some forms show a character counter beside the field, so a short name is easier to confirm than a long one."
+        },
+        {
+          "title": "Email attachment file name",
+          "body": "The attachment line shows your file name to whoever opens it. Name it once, the same way, and use that same name in the body of the email so the two match."
+        },
+        {
+          "title": "Two documents, one application",
+          "body": "A resume and a cover letter travel together. Name the second one FirstName-LastName-Cover-Letter.pdf so the pair is obvious in an attachment list."
         }
       ]
     },
@@ -172,6 +191,14 @@
     {
       "question": "Does the generator send my name anywhere?",
       "answer": "No. The page runs entirely in your browser and makes no network request, so the names and titles you type stay on your device until you copy them. The [privacy policy](/privacy/) sets out what is kept and for how long."
+    },
+    {
+      "question": "Is a PDF or a Word resume better to send?",
+      "answer": "PDF is the safer default because it keeps your layout on any machine. Send a .docx only when the posting asks for one. The file format and the file name are separate decisions, and the name rule stays the same either way."
+    },
+    {
+      "question": "Does the file name affect whether an application is read?",
+      "answer": "No one hires on a file name, and no tool scores it. What it does is make your file identifiable when a recruiter scrolls a list of attachments, find it again weeks later, and open the right document first."
     }
   ],
   "schema": {

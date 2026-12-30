@@ -441,10 +441,14 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
       ) : null}
 
       </div>
+      </div>
 
       {/* The worked example sits below the tool and its result, so the card
           above stays the one thing a visitor acts on first. It shows the
-          names the sample produces before the button is pressed. */}
+          names the sample produces before the button is pressed. It is a
+          sibling of the tool surface, not a child: the tool's own frame ends
+          with the card, so the example is the short answer that follows the
+          tool rather than text inside it. */}
       <div className="rf-sample" data-shipsite-sample="resume-file-name-generator">
         <div className="rf-sample-text">
           <span className="rf-sample-tag">{t.sampleHeading}</span>
@@ -473,7 +477,6 @@ export function ResumeNamingTool({ uiStrings, toolId, mode = "personal" }: Props
         >
           {t.sampleLoad}
         </button>
-      </div>
       </div>
     </>
   );
