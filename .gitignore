@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+.cache/
+shots/
+*.tsbuildinfo
+
+# The IndexNow key file is written by the build from the owner's public
+# identifier in the environment. It is a public verification address, but it
+# is never committed: the build writes it into public/ on every build.
+public/indexnow-key.txt

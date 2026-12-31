@@ -34,7 +34,13 @@ import siteConfig from "./lib/site-config.json";
 const GA4_SCRIPT_HOST = "https://www.googletagmanager.com";
 const GA4_REPORT_HOSTS = ["https://*.google-analytics.com", "https://*.analytics.google.com"];
 const GTM_SCRIPT_HOST = "https://www.googletagmanager.com";
+// Clarity's loader at https://www.clarity.ms/tag/<id> is only the stub: it
+// pulls the real engine from scripts.clarity.ms and its session-recording
+// pixel from c.clarity.ms. Both are separate hosts, so the whole clarity.ms
+// family is allowed — a stub that cannot fetch its engine is a tag that never
+// reports anything.
 const CLARITY_SCRIPT_HOST = "https://www.clarity.ms";
+const CLARITY_FAMILY_HOST = "https://*.clarity.ms";
 const CLOUDFLARE_SCRIPT_HOST = "https://static.cloudflareinsights.com";
 
 function originOf(value) {
@@ -70,8 +76,18 @@ function analyticsCspDirectives() {
   }
   if (typeof tags?.clarity === "string" && tags.clarity) {
     scriptHosts.add(CLARITY_SCRIPT_HOST);
-    connectHosts.add("https://*.clarity.ms");
+    // The stub at www.clarity.ms/tag/<id> is only the loader: it pulls the
+    // real engine from scripts.clarity.ms and its session-recording pixel
+    // from c.clarity.ms. Both are separate hosts, so the whole clarity.ms
+    // family is allowed for scripts, images and connections — a stub that
+    // cannot fetch its engine is a tag that never reports anything.
+    scriptHosts.add(CLARITY_FAMILY_HOST);
+    connectHosts.add(CLARITY_FAMILY_HOST);
+    imgHosts.add(CLARITY_FAMILY_HOST);
+    // Clarity syncs its visitor cookie through a pixel served from
+    // c.bing.com, not from clarity.ms, so the image needs it too.
     connectHosts.add("https://*.bing.com");
+    imgHosts.add("https://*.bing.com");
   }
   if (typeof tags?.cloudflare === "string" && tags.cloudflare) {
     scriptHosts.add(CLOUDFLARE_SCRIPT_HOST);
@@ -374,14 +390,21 @@ export default {
       return json({ ok: true });
     }
 
-    // The owner's IndexNow key file.
+    // The owner's IndexNow key file. The site's own build writes it into
+    // public/indexnow-key.txt (the key is a public identifier, not a secret),
+    // and the static export carries it into dist/. So the file the site ships
+    // is the one served: the asset server answers it. This route only exists
+    // for the case where the build had no key to write — then the address
+    // answers 404 rather than an empty body.
     if (pathname === "/indexnow-key.txt") {
-      const key = env.INDEXNOW_KEY;
-      if (!key) return new Response("not configured\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-      return new Response(`${key}\n`, {
-        status: 200,
-        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
-      });
+      const built = await env.ASSETS.fetch(new Request(new URL("/indexnow-key.txt", request.url), request));
+      if (built.status === 200) {
+        const headers = new Headers(built.headers);
+        headers.set("Content-Type", "text/plain; charset=utf-8");
+        headers.set("Cache-Control", "public, max-age=3600");
+        return new Response(built.body, { status: 200, headers });
+      }
+      return new Response("not configured\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
 
     // A page without its trailing slash answers 308 to the slash form. The

@@ -1,6 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Section, Cards, Faq } from "../Layout";
+import { imageDerivatives } from "../../lib/images";
 import type { PageContent } from "../../lib/content";
 
 /**
@@ -36,28 +37,26 @@ type SectionShape = {
 export function ContentImage({ image }: { image?: { src?: string; alt?: string; credit?: string } }) {
   const src = image?.src;
   if (!src) return null;
-  const stem = src.replace(/\.[a-z0-9]+$/i, "");
-  const widths = [480, 960, 1440];
+  // The derived widths live where the build put them (the image manifest), not
+  // beside the original file, so their paths come from the manifest rather than
+  // from the original's name.
+  const derived = imageDerivatives(src);
   return (
     <figure className="ss-figure">
       <picture>
-        {widths.map((width) => (
-          <source
-            key={`avif-${width}`}
-            type="image/avif"
-            srcSet={`${stem}.w${width}.avif`}
-            width={width}
-          />
-        ))}
-        {widths.map((width) => (
-          <source
-            key={`webp-${width}`}
-            type="image/webp"
-            srcSet={`${stem}.w${width}.webp`}
-            width={width}
-          />
-        ))}
-        <img src={src} alt={image?.alt ?? ""} loading="lazy" decoding="async" />
+        {derived
+          ? derived.sources.map((source) => (
+              <source key={source.type} type={source.type} srcSet={source.srcSet} />
+            ))
+          : null}
+        <img
+          src={src}
+          alt={image?.alt ?? ""}
+          width={derived?.width}
+          height={derived?.height}
+          loading="lazy"
+          decoding="async"
+        />
       </picture>
       {image?.credit ? <figcaption>{image.credit}</figcaption> : null}
     </figure>
