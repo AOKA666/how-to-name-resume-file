@@ -1158,6 +1158,8 @@
   "contactEmail": "hello@resumename.online",
   "analyticsTags": {
     "ga4": "G-X13SM33C4M",
+    "clarity": "101glyjtzum",
+    "gtm": "GTM-W5F4Z4MN",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "resumename.online"
