@@ -120,3 +120,21 @@ function renderCopy(value: string) {
     return <a key={index} href={href} data-prose-link="">{label}</a>;
   });
 }
+
+function renderGeneratorCopy(value: string) {
+  const text = String(value ?? "");
+  const target = "The resume file name generator sits on its own page if you want it away from this guide.";
+  if (!text.includes(target)) return renderCopy(text);
+
+  const parts = text.split(target);
+  return parts.flatMap((part, index) => {
+    const nodes: React.ReactNode[] = [];
+    if (part) nodes.push(renderCopy(part));
+    if (index < parts.length - 1) {
+      nodes.push(
+        <a key={`generator-link-${index}`} href="/resume-file-name-generator/" data-prose-link="">生成简历文件名</a>
+      );
+    }
+    return nodes;
+  });
+}
